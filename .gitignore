@@ -1,0 +1,10 @@
+# dataset (download separately, see HANDOFF.md)
+cifar-10-batches-py/
+
+# python / macOS
+__pycache__/
+*.pyc
+.DS_Store
+
+# experiment outputs
+runs/

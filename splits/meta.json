@@ -1,0 +1,41 @@
+{
+  "dirichlet_alpha": [
+    0.1
+  ],
+  "num_clients": 100,
+  "num_rare": 2,
+  "period": 20,
+  "rare_class_ids": null,
+  "rare_configs": [
+    [
+      2,
+      [
+        20,
+        10,
+        5,
+        2
+      ]
+    ],
+    [
+      1,
+      [
+        10,
+        5,
+        2
+      ]
+    ]
+  ],
+  "report_k": [
+    3,
+    4,
+    5
+  ],
+  "rounds": 500,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "val_per_class": 500,
+  "val_seed": 0
+}
