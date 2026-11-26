@@ -2,7 +2,7 @@
 """Reproducible FashionMNIST client splits; Python >=3.8, NumPy only.
 
 Uses the repository's NPZ schema and loader interfaces, with an independent
-FashionMNIST reference. See the root README for setup and dataset differences.
+FashionMNIST reference. See HANDOFF.md section 6 for setup and dataset differences.
 """
 import argparse
 import gzip

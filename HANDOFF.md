@@ -457,3 +457,150 @@ OK: all 27 splits and 24 availability traces are identical to the team reference
 | 是否加入"holder 少且样本也少"的划分 | 暂不做 | 更接近现实，但无法单独归因 |
 
 相关工作：Fed-CBS（ICML 2023）、HiCS-FL（NeurIPS 2024）、Disentangling FL Heterogeneity: Skew versus Scarcity（AISTATS 2026）。周期可用性的做法参照 Power-of-Choice（Cho et al., 2020）附录中的交替分组实验。
+
+---
+
+## 6. FashionMNIST 数据与客户端划分
+
+本节补充 FashionMNIST 的数据准备与使用方式。第 1–5 节中的数据规模、数值自检表及根目录脚本指向原 CIFAR-10 实现；使用 FashionMNIST 时，以本节及 `fashion_mnist/` 下的元数据、校验基准为准。
+
+**已完成**：27 个固定划分（9 种设置 × seed 0、1、2）、24 份可用性文件、数据加载接口和独立的内容哈希基准。原始图像单独下载，提交的划分只保存索引。联邦训练模拟器和训练评估尚未实现。
+
+### 6.1 数据规模与目录
+
+| 子集 | 图像数 | 每类图像数 |
+|---|---:|---:|
+| 客户端训练池 | 54,000 | 5,400 |
+| 公共验证集 | 6,000 | 600 |
+| 原始测试集 | 10,000 | 1,000 |
+
+- 从官方 60,000 张训练图像中分层留出 10% 作为验证集，所有 27 个配置共用。
+- 剩余 54,000 张分给 100 个 client；各配置是同一训练池的不同划分，不应合并使用。
+- 索引对应官方训练 IDX 文件的原始顺序（`0..59999`）。
+- 图像为 28×28 单通道灰度图，无需导出 JPG/PNG；测试集保持完整。
+
+```text
+fashion_mnist/
+  raw/                       原始数据，已加入 .gitignore
+  download_data.py           下载并校验官方 gzip 文件
+  make_splits.py             生成、校验以及加载接口
+  example_load.py            IDX 读取和 CNN batch 示例
+  test_splits.py             数据、接口和复现测试
+  split_checksums.json       FashionMNIST 独立校验基准
+  splits/
+    rare_h{20,10,05,02}_seed{0,1,2}.npz
+    rare_c1_h{10,05,02}_seed{0,1,2}.npz
+    iid_seed{0,1,2}.npz
+    dir_a0.1_seed{0,1,2}.npz
+    val_indices.npy
+    meta.json                类别名称、参数、种子与来源
+    summary.txt              holder 数、样本数、缺席概率及实际可达率
+    avail/
+      random30_seed{0,1,2}.npy
+      rare_low_<划分名>.npy
+```
+
+### 6.2 环境、下载与校验
+
+Python ≥3.8，仅依赖 NumPy。以下命令均在仓库根目录运行：
+
+```bash
+python -m pip install numpy
+python -m fashion_mnist.download_data
+python -m fashion_mnist.make_splits --check-only
+python -m fashion_mnist.example_load
+python -m unittest fashion_mnist.test_splits -v
+```
+
+下载脚本把四个官方 gzip 文件保存到 `fashion_mnist/raw/` 并校验官方 MD5。加载器可直接读取 gzip；存在对应的解压 IDX 文件时，优先读取解压文件。`--check-only` 会校验源数据、在内存中重生成预期划分，并检查已保存的数组、元数据与统计摘要，不修改文件。
+
+训练和源数据校验需要下载图像；仅使用已提交的划分和可用性文件时，无需下载图像。
+
+使用已有数据目录，或重新生成默认划分：
+
+```bash
+python -m fashion_mnist.make_splits --data-dir /path/to/FashionMNIST --check-only
+python -m fashion_mnist.make_splits
+```
+
+重新生成时，先比对已有基准，匹配后才写入输出文件。**不要手动修改 `fashion_mnist/split_checksums.json`。** `--init-reference` 只用于创建新的独立基准，已有基准不能覆盖。
+
+默认验证集为每类 600 张。如果尝试其他验证集规模，必须同时使用独立的 `--out-dir`、`--reference` 路径及 `--init-reference`，不要覆盖当前实验基准。
+
+### 6.3 与 CIFAR-10 一致的加载接口
+
+仓库根目录已有的加载器可直接读取两个数据集，只需切换划分路径：
+
+```python
+from make_splits import load_split, load_availability
+from fashion_mnist.make_splits import load_data
+
+path = "fashion_mnist/splits/rare_h05_seed0.npz"
+clients, z = load_split(path)  # client 索引列表，以及打开的 numpy NpzFile
+with z:
+    counts = z["counts"]
+    val_indices = z["val_indices"]
+avail = load_availability(path, "rare_low")  # (500, 100)，bool
+
+images, labels = load_data()  # uint8：(60000, 28, 28)、(60000,)
+test_images, test_labels = load_data(train=False)
+client_0_images = images[clients[0]]
+client_0_labels = labels[clients[0]]
+validation_images = images[val_indices]
+validation_labels = labels[val_indices]
+```
+
+`fashion_mnist.make_splits` 同样提供 `load_split(path)` 和 `load_availability(path, mode)`，参数与返回类型一致。返回的 `NpzFile` 读完后应关闭。
+
+NPZ 的键与 CIFAR-10 相同：`indices`、`ptr`、`counts`、`rare_classes`、`rare_of_client`、`val_indices`、`avail_periodic`、`avail_group`。其中 `indices` 长度为 54,000，`val_indices` 长度为 6,000；其他数组形状沿用第 2.2 节。
+
+CNN batch 的准备方式见 `example_load.py`：像素转为 float32 并除以 255，添加通道维度得到 `[batch, 1, 28, 28]`，标签转为 int64。
+
+### 6.4 划分设置与实现差异
+
+| 类型 | 设置 |
+|---|---|
+| 每 client 2 类 | `rare_h20`、`rare_h10`、`rare_h05`、`rare_h02` |
+| 每 client 1 类 | `rare_c1_h10`、`rare_c1_h05`、`rare_c1_h02` |
+| 辅助划分 | `iid`、`dir_a0.1` |
+
+Rare 划分中，每个 rare class 恰好有 h 个 holder，一个 client 最多持有一个 rare class；common class 的 holder 数相差不超过 1。每类的 5,400 张在其 holder 之间平分，余数造成的差异至多 1 张。
+
+| Seed | Rare class ID | FashionMNIST 类别 |
+|---|---|---|
+| 0 | 3、7 | Dress（连衣裙）、Sneaker（运动鞋） |
+| 1 | 2、9 | Pullover（套头衫）、Ankle boot（短靴） |
+| 2 | 5、7 | Sandal（凉鞋）、Sneaker（运动鞋） |
+
+FashionMNIST 使用独立的划分实现，保证文件格式和加载接口兼容，不要求与 CIFAR-10 使用完全相同的随机结果。具体差异：
+
+- **IID**：FashionMNIST 每个 client 恰好 540 张、每类 54 张；CIFAR-10 原实现把全局样本打乱后等分，client 内各类数量允许波动。
+- **Rare 与 Dirichlet**：holder 构造、随机数调用顺序和种子流独立；所有随机数使用 `RandomState`，具体种子定义记录于 `meta.json`。Dirichlet 的 alpha 为 0.1，整份分配重试直到每个 client 至少有 10 张样本。
+- **可用性**：在线概率和周期规则与第 3.4 节相同，具体客户端身份与 trace 不同，应使用本节的数值自检表。
+
+### 6.5 可用性 trace 与自检值
+
+支持 `always`、`random30`、`periodic`、`rare_low` 四种模式，每种 500 轮。其中 `rare_low` 不适用于 IID 和 Dirichlet，调用时会抛出 `ValueError`。
+
+- `always`：全部在线，由加载器返回全 True，其内容哈希纳入基准。
+- `random30`：每个 client 每轮独立以 30% 概率在线，同 seed 的划分共用文件。
+- `periodic`：两组各 50 个，交替在线 10 轮；rare holder 全在组 0，因此 rare class 可达率恰好为 0.5。
+- `rare_low`：rare holder 在线概率 15%，其余为 45%；同 seed 使用相同的底层均匀随机数。
+
+以下为 FashionMNIST 的 `avail.sum()`：
+
+| Seed | `random30` | `rare_low`（`rare_h05`） | `periodic` | `always` |
+|---|---:|---:|---:|---:|
+| 0 | 15016 | 21059 | 25000 | 50000 |
+| 1 | 14728 | 20932 | 25000 | 50000 |
+| 2 | 14966 | 21069 | 25000 | 50000 |
+
+完整的实际可达率、每轮最少在线数及各 K 的理论缺席概率见 `fashion_mnist/splits/summary.txt`。训练少于 500 轮时取前 T 行，同一配置下所有方法必须使用同一份 trace。
+
+### 6.6 测试与后续训练约束
+
+已通过测试：样本覆盖、训练/验证隔离、类别与 holder 数、可用性规则、与根目录加载器的兼容性、确定性重生成、损坏文件检测及基准覆盖保护。FashionMNIST 尚未独立完成跨机器/跨 NumPy 版本验证，不沿用 CIFAR-10 的两机验证结论。
+
+后续训练继续遵循第 3 节：固定 local step 数、client 等权聚合、相同配置共用 trace 和初始化种子。非 oracle selector 只在 client 参与后通过 `observe` 获得 histogram；不得提前访问完整 `counts`、rare 元数据或未来在线状态。
+
+使用验证集调参，完整测试集评估。模型输入应适配单通道 28×28；当前数据准备不代表已完成联邦训练或获得实验结果。
