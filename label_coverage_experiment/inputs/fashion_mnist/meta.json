@@ -1,0 +1,77 @@
+{
+  "dataset": "FashionMNIST",
+  "schema_version": 1,
+  "source": "https://github.com/zalandoresearch/fashion-mnist",
+  "source_md5": {
+    "train-images-idx3-ubyte.gz": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+    "train-labels-idx1-ubyte.gz": "25c81989df183df01b3e8a0aad5dffbe",
+    "t10k-images-idx3-ubyte.gz": "bef4ecab320f06d8554ea6380940ec79",
+    "t10k-labels-idx1-ubyte.gz": "bb300cfdad3c16e7a12a480ee83cd310"
+  },
+  "class_names": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "train_count": 60000,
+  "validation_count": 6000,
+  "client_train_count": 54000,
+  "test_count": 10000,
+  "val_per_class": 600,
+  "client_train_per_class": 5400,
+  "n_clients": 100,
+  "rounds": 500,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "settings": [
+    "rare_h20",
+    "rare_h10",
+    "rare_h05",
+    "rare_h02",
+    "rare_c1_h10",
+    "rare_c1_h05",
+    "rare_c1_h02",
+    "iid",
+    "dir_a0.1"
+  ],
+  "rare_classes_by_seed": {
+    "0": [
+      3,
+      7
+    ],
+    "1": [
+      2,
+      9
+    ],
+    "2": [
+      5,
+      7
+    ]
+  },
+  "rng": "numpy.random.RandomState",
+  "rng_seeds": {
+    "validation": 1729,
+    "holder_graph": "1000+seed",
+    "samples": "2000+seed",
+    "dirichlet": "3000+seed",
+    "periodic_groups": "4000+seed",
+    "random30": "5000+seed",
+    "rare_low": "6000+seed"
+  },
+  "dirichlet_alpha": 0.1,
+  "dirichlet_min_client_samples": 10,
+  "reference_note": "Independent FashionMNIST reference; not CIFAR-10 reference hashes or traces.",
+  "index_order": "Official train-images/train-labels IDX order, 0..59999",
+  "train_labels_sha256": "edf2272d07945de527daa687c6326e40db501c41de08861d1f91dea62e432862",
+  "test_labels_sha256": "f77c41b571603b3e9b54b3a4b114df0ec100fd9a312ec512e0f1254ad635fb06"
+}

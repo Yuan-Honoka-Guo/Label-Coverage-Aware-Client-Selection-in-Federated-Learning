@@ -1,6 +1,7 @@
 # dataset (download separately, see HANDOFF.md)
 cifar-10-batches-py/
 fashion_mnist/raw
+datasets/
 
 # python / macOS
 __pycache__/

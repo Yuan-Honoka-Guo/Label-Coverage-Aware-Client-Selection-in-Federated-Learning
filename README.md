@@ -7,6 +7,7 @@ In federated learning, only a subset of clients can participate in each training
 
 We ask: Can client selection explicitly account for label coverage across training rounds to prevent label starvation and improve rare-class and worst-class performance? More specifically, we study whether prioritizing clients that contain labels that have been underrepresented or missing in recent rounds can outperform random sampling and class-balance-based client selection under the same participation budget.
 
+The CIFAR-10 and FashionMNIST experiments cover 480 training runs. See the [results summary](label_coverage_experiment/results/SUMMARY.md), [raw logs](label_coverage_experiment/results/core_raw_logs.tar.gz), and [reproduction guide](label_coverage_experiment/REPRODUCE.md).
 
 *Key contributions*:
 

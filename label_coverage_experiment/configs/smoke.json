@@ -1,0 +1,8 @@
+{
+  "datasets": ["cifar10", "fashion_mnist"],
+  "settings": ["rare_h05"],
+  "availability": ["always"],
+  "k": [3],
+  "methods": ["random", "ours"],
+  "seeds": [0]
+}

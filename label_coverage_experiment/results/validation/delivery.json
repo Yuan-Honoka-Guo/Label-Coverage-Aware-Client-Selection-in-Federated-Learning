@@ -1,0 +1,31 @@
+{
+  "all_checkpoints_finite": true,
+  "checkpoint_test_set_roundtrip": {
+    "cifar10": true,
+    "fashion_mnist": true
+  },
+  "completed_runs": 480,
+  "completed_utc": "2026-11-28T11:55:52.487450+00:00",
+  "conda_environment": "label-coverage",
+  "evaluation_records": 48000,
+  "formal_grid_status": "complete",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_smoke_runs": 4,
+  "groups": 160,
+  "identical_initialization_by_dataset_and_seed": true,
+  "optimizer_steps": 9600000,
+  "report_rebuild_identical": true,
+  "report_sha256": {
+    "SUMMARY.md": "ddcd09f4b261c88452f484177da093ae97cceca99497f514766dcab9d1f31060",
+    "accuracy.csv": "853594f954842b5306bb92427478a877fbf193656e2ed335ff75a2e8b44988ec",
+    "coverage.csv": "befe2ffed066fac3927c9848d7afb063b1e4cf40eb046e930237f78326694970"
+  },
+  "round_records": 240000,
+  "runs_by_dataset": {
+    "cifar10": 240,
+    "fashion_mnist": 240
+  },
+  "selection_runs": 960,
+  "source_sha256": "2800e7197a6987307d0412dc28b52f1869b42a29b505c33121a6382aa4dbbf78",
+  "unit_tests": 19
+}

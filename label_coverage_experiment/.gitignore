@@ -1,0 +1,12 @@
+/results/*
+!/results/SUMMARY.md
+!/results/accuracy.csv
+!/results/coverage.csv
+!/results/grid_core.json
+!/results/core_raw_logs.tar.gz
+!/results/validation/
+/results/validation/*
+!/results/validation/delivery.json
+.cache/
+__pycache__/
+*.pyc

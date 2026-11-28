@@ -1,0 +1,373 @@
+FashionMNIST client split summary
+{
+  "dataset": "FashionMNIST",
+  "schema_version": 1,
+  "source": "https://github.com/zalandoresearch/fashion-mnist",
+  "source_md5": {
+    "train-images-idx3-ubyte.gz": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+    "train-labels-idx1-ubyte.gz": "25c81989df183df01b3e8a0aad5dffbe",
+    "t10k-images-idx3-ubyte.gz": "bef4ecab320f06d8554ea6380940ec79",
+    "t10k-labels-idx1-ubyte.gz": "bb300cfdad3c16e7a12a480ee83cd310"
+  },
+  "class_names": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "train_count": 60000,
+  "validation_count": 6000,
+  "client_train_count": 54000,
+  "test_count": 10000,
+  "val_per_class": 600,
+  "client_train_per_class": 5400,
+  "n_clients": 100,
+  "rounds": 500,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "settings": [
+    "rare_h20",
+    "rare_h10",
+    "rare_h05",
+    "rare_h02",
+    "rare_c1_h10",
+    "rare_c1_h05",
+    "rare_c1_h02",
+    "iid",
+    "dir_a0.1"
+  ],
+  "rare_classes_by_seed": {
+    "0": [
+      3,
+      7
+    ],
+    "1": [
+      2,
+      9
+    ],
+    "2": [
+      5,
+      7
+    ]
+  },
+  "rng": "numpy.random.RandomState",
+  "rng_seeds": {
+    "validation": 1729,
+    "holder_graph": "1000+seed",
+    "samples": "2000+seed",
+    "dirichlet": "3000+seed",
+    "periodic_groups": "4000+seed",
+    "random30": "5000+seed",
+    "rare_low": "6000+seed"
+  },
+  "dirichlet_alpha": 0.1,
+  "dirichlet_min_client_samples": 10,
+  "reference_note": "Independent FashionMNIST reference; not CIFAR-10 reference hashes or traces.",
+  "index_order": "Official train-images/train-labels IDX order, 0..59999",
+  "train_labels_sha256": "edf2272d07945de527daa687c6326e40db501c41de08861d1f91dea62e432862",
+  "test_labels_sha256": "f77c41b571603b3e9b54b3a4b114df0ec100fd9a312ec512e0f1254ad635fb06"
+}
+
+Random selection absence probability: C(100-h,K) / C(100,K).
+always.sum=50000; periodic.sum=25000 for every split.
+
+dir_a0.1_seed0.npz
+  rare_classes=[]
+  holders_per_class=[54, 53, 55, 49, 48, 42, 50, 54, 52, 50]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=14/351.5/2484
+  K=3 absence_per_class=0.093878,0.100278,0.087755,0.128788,0.136673,0.190823,0.121212,0.093878,0.106964,0.121212 expected_labels=8.818541
+  K=4 absence_per_class=0.041616,0.045487,0.037997,0.063730,0.069041,0.108198,0.058732,0.041616,0.049622,0.058732 expected_labels=9.425229
+  K=5 absence_per_class=0.018207,0.020374,0.016228,0.031201,0.034520,0.060862,0.028142,0.018207,0.022744,0.028142 expected_labels=9.721373
+  random30: sum=15016 min_online=18 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+dir_a0.1_seed1.npz
+  rare_classes=[]
+  holders_per_class=[47, 42, 50, 43, 51, 48, 41, 50, 52, 50]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=18/421.0/2986
+  K=3 absence_per_class=0.144873,0.190823,0.121212,0.180952,0.113939,0.136673,0.201045,0.121212,0.106964,0.121212 expected_labels=8.561095
+  K=4 absence_per_class=0.074677,0.108198,0.058732,0.100736,0.054033,0.069041,0.116067,0.058732,0.049622,0.058732 expected_labels=9.251430
+  K=5 absence_per_class=0.038116,0.060862,0.028142,0.055615,0.025328,0.034520,0.066497,0.028142,0.022744,0.028142 expected_labels=9.611892
+  random30: sum=14728 min_online=17 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+dir_a0.1_seed2.npz
+  rare_classes=[]
+  holders_per_class=[48, 53, 49, 52, 51, 62, 52, 49, 51, 58]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=10/405.5/2084
+  K=3 absence_per_class=0.136673,0.100278,0.128788,0.106964,0.113939,0.052171,0.106964,0.128788,0.113939,0.070996 expected_labels=8.940501
+  K=4 absence_per_class=0.069041,0.045487,0.063730,0.049622,0.054033,0.018824,0.049622,0.063730,0.054033,0.028545 expected_labels=9.503332
+  K=5 absence_per_class=0.034520,0.020374,0.031201,0.022744,0.025328,0.006667,0.022744,0.031201,0.025328,0.011299 expected_labels=9.768594
+  random30: sum=14966 min_online=17 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+iid_seed0.npz
+  rare_classes=[]
+  holders_per_class=[100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=540/540.0/540
+  K=3 absence_per_class=0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000 expected_labels=10.000000
+  K=4 absence_per_class=0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000 expected_labels=10.000000
+  K=5 absence_per_class=0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000 expected_labels=10.000000
+  random30: sum=15016 min_online=18 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+iid_seed1.npz
+  rare_classes=[]
+  holders_per_class=[100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=540/540.0/540
+  K=3 absence_per_class=0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000 expected_labels=10.000000
+  K=4 absence_per_class=0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000 expected_labels=10.000000
+  K=5 absence_per_class=0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000 expected_labels=10.000000
+  random30: sum=14728 min_online=17 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+iid_seed2.npz
+  rare_classes=[]
+  holders_per_class=[100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=540/540.0/540
+  K=3 absence_per_class=0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000 expected_labels=10.000000
+  K=4 absence_per_class=0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000 expected_labels=10.000000
+  K=5 absence_per_class=0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0.000000 expected_labels=10.000000
+  random30: sum=14966 min_online=17 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000
+rare_c1_h02_seed0.npz
+  rare_classes=[3, 7]
+  holders_per_class=[12, 12, 12, 2, 12, 12, 12, 2, 12, 12]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=450/450.0/2700
+  K=3 absence_per_class=0.678639,0.678639,0.678639,0.940606,0.678639,0.678639,0.678639,0.940606,0.678639,0.678639 expected_labels=2.689672
+  K=4 absence_per_class=0.594684,0.594684,0.594684,0.921212,0.594684,0.594684,0.594684,0.921212,0.594684,0.594684 expected_labels=3.400103
+  K=5 absence_per_class=0.520349,0.520349,0.520349,0.902020,0.520349,0.520349,0.520349,0.902020,0.520349,0.520349 expected_labels=4.033171
+  random30: sum=15016 min_online=18 ceiling_per_class=0.988,0.984,0.994,0.544,0.990,0.996,0.994,0.508,0.982,0.982
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,0.500,1.000,1.000,1.000,0.500,1.000,1.000
+  rare_low: sum=21969 min_online=30 ceiling_per_class=1.000,1.000,1.000,0.268,1.000,0.998,0.998,0.278,1.000,0.998
+rare_c1_h02_seed1.npz
+  rare_classes=[2, 9]
+  holders_per_class=[12, 12, 2, 12, 12, 12, 12, 12, 12, 2]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=450/450.0/2700
+  K=3 absence_per_class=0.678639,0.678639,0.940606,0.678639,0.678639,0.678639,0.678639,0.678639,0.678639,0.940606 expected_labels=2.689672
+  K=4 absence_per_class=0.594684,0.594684,0.921212,0.594684,0.594684,0.594684,0.594684,0.594684,0.594684,0.921212 expected_labels=3.400103
+  K=5 absence_per_class=0.520349,0.520349,0.902020,0.520349,0.520349,0.520349,0.520349,0.520349,0.520349,0.902020 expected_labels=4.033171
+  random30: sum=14728 min_online=17 ceiling_per_class=0.986,0.990,0.504,0.992,0.968,0.988,0.986,0.984,0.976,0.484
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,0.500,1.000,1.000,1.000,1.000,1.000,1.000,0.500
+  rare_low: sum=21829 min_online=28 ceiling_per_class=0.994,0.998,0.286,1.000,0.996,1.000,1.000,1.000,0.998,0.246
+rare_c1_h02_seed2.npz
+  rare_classes=[5, 7]
+  holders_per_class=[12, 12, 12, 12, 12, 2, 12, 2, 12, 12]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=450/450.0/2700
+  K=3 absence_per_class=0.678639,0.678639,0.678639,0.678639,0.678639,0.940606,0.678639,0.940606,0.678639,0.678639 expected_labels=2.689672
+  K=4 absence_per_class=0.594684,0.594684,0.594684,0.594684,0.594684,0.921212,0.594684,0.921212,0.594684,0.594684 expected_labels=3.400103
+  K=5 absence_per_class=0.520349,0.520349,0.520349,0.520349,0.520349,0.902020,0.520349,0.902020,0.520349,0.520349 expected_labels=4.033171
+  random30: sum=14966 min_online=17 ceiling_per_class=0.994,0.986,0.980,0.978,0.994,0.512,0.984,0.532,0.982,0.988
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.500,1.000,0.500,1.000,1.000
+  rare_low: sum=22010 min_online=31 ceiling_per_class=1.000,0.998,1.000,0.998,1.000,0.260,1.000,0.258,1.000,1.000
+rare_c1_h05_seed0.npz
+  rare_classes=[3, 7]
+  holders_per_class=[12, 11, 12, 5, 11, 11, 11, 5, 11, 11]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=450/491.0/1080
+  K=3 absence_per_class=0.678639,0.702313,0.678639,0.855999,0.702313,0.702313,0.702313,0.855999,0.702313,0.702313 expected_labels=2.716846
+  K=4 absence_per_class=0.594684,0.622669,0.594684,0.811875,0.622669,0.622669,0.622669,0.811875,0.622669,0.622669 expected_labels=3.450867
+  K=5 absence_per_class=0.520349,0.551322,0.520349,0.769590,0.551322,0.551322,0.551322,0.769590,0.551322,0.551322 expected_labels=4.112193
+  random30: sum=15016 min_online=18 ceiling_per_class=0.988,0.978,0.994,0.844,0.990,0.994,0.982,0.814,0.978,0.980
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,0.500,1.000,1.000,1.000,0.500,1.000,1.000
+  rare_low: sum=21059 min_online=27 ceiling_per_class=1.000,1.000,1.000,0.516,1.000,0.998,0.998,0.574,1.000,0.998
+rare_c1_h05_seed1.npz
+  rare_classes=[2, 9]
+  holders_per_class=[11, 11, 5, 11, 12, 11, 12, 11, 11, 5]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=450/491.0/1080
+  K=3 absence_per_class=0.702313,0.702313,0.855999,0.702313,0.678639,0.702313,0.678639,0.702313,0.702313,0.855999 expected_labels=2.716846
+  K=4 absence_per_class=0.622669,0.622669,0.811875,0.622669,0.594684,0.622669,0.594684,0.622669,0.622669,0.811875 expected_labels=3.450867
+  K=5 absence_per_class=0.551322,0.551322,0.769590,0.551322,0.520349,0.551322,0.520349,0.551322,0.551322,0.769590 expected_labels=4.112193
+  random30: sum=14728 min_online=17 ceiling_per_class=0.978,0.980,0.810,0.990,0.968,0.986,0.986,0.976,0.968,0.824
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,0.500,1.000,1.000,1.000,1.000,1.000,1.000,0.500
+  rare_low: sum=20932 min_online=25 ceiling_per_class=0.992,1.000,0.550,0.998,0.996,1.000,1.000,1.000,0.994,0.486
+rare_c1_h05_seed2.npz
+  rare_classes=[5, 7]
+  holders_per_class=[12, 11, 12, 11, 11, 5, 11, 5, 11, 11]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=450/491.0/1080
+  K=3 absence_per_class=0.678639,0.702313,0.678639,0.702313,0.702313,0.855999,0.702313,0.855999,0.702313,0.702313 expected_labels=2.716846
+  K=4 absence_per_class=0.594684,0.622669,0.594684,0.622669,0.622669,0.811875,0.622669,0.811875,0.622669,0.622669 expected_labels=3.450867
+  K=5 absence_per_class=0.520349,0.551322,0.520349,0.551322,0.551322,0.769590,0.551322,0.769590,0.551322,0.551322 expected_labels=4.112193
+  random30: sum=14966 min_online=17 ceiling_per_class=0.990,0.986,0.980,0.980,0.986,0.844,0.974,0.790,0.978,0.992
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.500,1.000,0.500,1.000,1.000
+  rare_low: sum=21069 min_online=30 ceiling_per_class=1.000,0.998,1.000,0.998,1.000,0.538,0.998,0.552,1.000,1.000
+rare_c1_h10_seed0.npz
+  rare_classes=[3, 7]
+  holders_per_class=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=540/540.0/540
+  K=3 absence_per_class=0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531 expected_labels=2.734694
+  K=4 absence_per_class=0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631 expected_labels=3.483695
+  K=5 absence_per_class=0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752 expected_labels=4.162476
+  random30: sum=15016 min_online=18 ceiling_per_class=0.974,0.980,0.976,0.960,0.986,0.978,0.970,0.962,0.968,0.960
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,0.500,1.000,1.000,1.000,0.500,1.000,1.000
+  rare_low: sum=19547 min_online=25 ceiling_per_class=1.000,0.996,1.000,0.784,1.000,0.998,0.996,0.816,0.994,0.998
+rare_c1_h10_seed1.npz
+  rare_classes=[2, 9]
+  holders_per_class=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=540/540.0/540
+  K=3 absence_per_class=0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531 expected_labels=2.734694
+  K=4 absence_per_class=0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631 expected_labels=3.483695
+  K=5 absence_per_class=0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752 expected_labels=4.162476
+  random30: sum=14728 min_online=17 ceiling_per_class=0.964,0.974,0.960,0.988,0.962,0.980,0.970,0.966,0.972,0.968
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,0.500,1.000,1.000,1.000,1.000,1.000,1.000,0.500
+  rare_low: sum=19426 min_online=23 ceiling_per_class=0.992,0.998,0.766,0.998,1.000,1.000,0.998,0.998,0.998,0.800
+rare_c1_h10_seed2.npz
+  rare_classes=[5, 7]
+  holders_per_class=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=540/540.0/540
+  K=3 absence_per_class=0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531,0.726531 expected_labels=2.734694
+  K=4 absence_per_class=0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631,0.651631 expected_labels=3.483695
+  K=5 absence_per_class=0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752,0.583752 expected_labels=4.162476
+  random30: sum=14966 min_online=17 ceiling_per_class=0.988,0.978,0.964,0.970,0.976,0.962,0.966,0.978,0.974,0.976
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.500,1.000,0.500,1.000,1.000
+  rare_low: sum=19552 min_online=28 ceiling_per_class=0.998,0.998,1.000,0.996,0.998,0.776,0.998,0.806,0.998,1.000
+rare_h02_seed0.npz
+  rare_classes=[3, 7]
+  holders_per_class=[25, 25, 25, 2, 24, 24, 25, 2, 24, 24]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=432/441.0/2925
+  K=3 absence_per_class=0.417594,0.417594,0.417594,0.940606,0.434756,0.434756,0.417594,0.940606,0.434756,0.434756 expected_labels=4.709388
+  K=4 absence_per_class=0.309967,0.309967,0.309967,0.921212,0.327187,0.327187,0.309967,0.921212,0.327187,0.327187 expected_labels=5.608959
+  K=5 absence_per_class=0.229246,0.229246,0.229246,0.902020,0.245390,0.245390,0.229246,0.902020,0.245390,0.245390 expected_labels=6.297412
+  random30: sum=15016 min_online=18 ceiling_per_class=1.000,1.000,1.000,0.544,0.998,1.000,1.000,0.508,1.000,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,0.500,1.000,1.000,1.000,0.500,1.000,1.000
+  rare_low: sum=21969 min_online=30 ceiling_per_class=1.000,1.000,1.000,0.268,1.000,1.000,1.000,0.278,1.000,1.000
+rare_h02_seed1.npz
+  rare_classes=[2, 9]
+  holders_per_class=[24, 24, 2, 25, 25, 25, 25, 24, 24, 2]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=432/441.0/2925
+  K=3 absence_per_class=0.434756,0.434756,0.940606,0.417594,0.417594,0.417594,0.417594,0.434756,0.434756,0.940606 expected_labels=4.709388
+  K=4 absence_per_class=0.327187,0.327187,0.921212,0.309967,0.309967,0.309967,0.309967,0.327187,0.327187,0.921212 expected_labels=5.608959
+  K=5 absence_per_class=0.245390,0.245390,0.902020,0.229246,0.229246,0.229246,0.229246,0.245390,0.245390,0.902020 expected_labels=6.297412
+  random30: sum=14728 min_online=17 ceiling_per_class=1.000,1.000,0.504,1.000,1.000,1.000,1.000,1.000,1.000,0.484
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,0.500,1.000,1.000,1.000,1.000,1.000,1.000,0.500
+  rare_low: sum=21829 min_online=28 ceiling_per_class=1.000,1.000,0.286,1.000,1.000,1.000,1.000,1.000,1.000,0.246
+rare_h02_seed2.npz
+  rare_classes=[5, 7]
+  holders_per_class=[25, 24, 25, 24, 25, 2, 24, 2, 25, 24]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=432/441.0/2925
+  K=3 absence_per_class=0.417594,0.434756,0.417594,0.434756,0.417594,0.940606,0.434756,0.940606,0.417594,0.434756 expected_labels=4.709388
+  K=4 absence_per_class=0.309967,0.327187,0.309967,0.327187,0.309967,0.921212,0.327187,0.921212,0.309967,0.327187 expected_labels=5.608959
+  K=5 absence_per_class=0.229246,0.245390,0.229246,0.245390,0.229246,0.902020,0.245390,0.902020,0.229246,0.245390 expected_labels=6.297412
+  random30: sum=14966 min_online=17 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.512,1.000,0.532,1.000,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.500,1.000,0.500,1.000,1.000
+  rare_low: sum=22010 min_online=31 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.260,1.000,0.258,1.000,1.000
+rare_h05_seed0.npz
+  rare_classes=[3, 7]
+  holders_per_class=[24, 24, 24, 5, 23, 24, 24, 5, 23, 24]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=450/459.0/1315
+  K=3 absence_per_class=0.434756,0.434756,0.434756,0.855999,0.452381,0.434756,0.434756,0.855999,0.452381,0.434756 expected_labels=4.774706
+  K=4 absence_per_class=0.327187,0.327187,0.327187,0.811875,0.345115,0.327187,0.327187,0.811875,0.345115,0.327187 expected_labels=5.722895
+  K=5 absence_per_class=0.245390,0.245390,0.245390,0.769590,0.262431,0.245390,0.245390,0.769590,0.262431,0.245390 expected_labels=6.463614
+  random30: sum=15016 min_online=18 ceiling_per_class=1.000,1.000,1.000,0.844,0.998,1.000,1.000,0.814,0.998,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,0.500,1.000,1.000,1.000,0.500,1.000,1.000
+  rare_low: sum=21059 min_online=27 ceiling_per_class=1.000,1.000,1.000,0.516,1.000,1.000,1.000,0.574,1.000,1.000
+rare_h05_seed1.npz
+  rare_classes=[2, 9]
+  holders_per_class=[23, 23, 5, 24, 24, 24, 24, 24, 24, 5]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=450/454.5/1315
+  K=3 absence_per_class=0.452381,0.452381,0.855999,0.434756,0.434756,0.434756,0.434756,0.434756,0.434756,0.855999 expected_labels=4.774706
+  K=4 absence_per_class=0.345115,0.345115,0.811875,0.327187,0.327187,0.327187,0.327187,0.327187,0.327187,0.811875 expected_labels=5.722895
+  K=5 absence_per_class=0.262431,0.262431,0.769590,0.245390,0.245390,0.245390,0.245390,0.245390,0.245390,0.769590 expected_labels=6.463614
+  random30: sum=14728 min_online=17 ceiling_per_class=1.000,1.000,0.810,1.000,1.000,1.000,1.000,1.000,1.000,0.824
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,0.500,1.000,1.000,1.000,1.000,1.000,1.000,0.500
+  rare_low: sum=20932 min_online=25 ceiling_per_class=1.000,1.000,0.550,1.000,1.000,1.000,1.000,1.000,1.000,0.486
+rare_h05_seed2.npz
+  rare_classes=[5, 7]
+  holders_per_class=[24, 23, 24, 24, 24, 5, 23, 5, 24, 24]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=450/450.0/1315
+  K=3 absence_per_class=0.434756,0.452381,0.434756,0.434756,0.434756,0.855999,0.452381,0.855999,0.434756,0.434756 expected_labels=4.774706
+  K=4 absence_per_class=0.327187,0.345115,0.327187,0.327187,0.327187,0.811875,0.345115,0.811875,0.327187,0.327187 expected_labels=5.722895
+  K=5 absence_per_class=0.245390,0.262431,0.245390,0.245390,0.245390,0.769590,0.262431,0.769590,0.245390,0.245390 expected_labels=6.463614
+  random30: sum=14966 min_online=17 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.844,0.998,0.790,1.000,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.500,1.000,0.500,1.000,1.000
+  rare_low: sum=21069 min_online=30 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.538,1.000,0.552,1.000,1.000
+rare_h10_seed0.npz
+  rare_classes=[3, 7]
+  holders_per_class=[23, 23, 23, 10, 22, 22, 23, 10, 22, 22]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=469/480.0/786
+  K=3 absence_per_class=0.452381,0.452381,0.452381,0.726531,0.470476,0.470476,0.452381,0.726531,0.470476,0.470476 expected_labels=4.855510
+  K=4 absence_per_class=0.345115,0.345115,0.345115,0.651631,0.363770,0.363770,0.345115,0.651631,0.363770,0.363770 expected_labels=5.861196
+  K=5 absence_per_class=0.262431,0.262431,0.262431,0.583752,0.280406,0.280406,0.262431,0.583752,0.280406,0.280406 expected_labels=6.661144
+  random30: sum=15016 min_online=18 ceiling_per_class=1.000,1.000,1.000,0.960,0.998,1.000,1.000,0.962,1.000,0.998
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,0.500,1.000,1.000,1.000,0.500,1.000,1.000
+  rare_low: sum=19547 min_online=25 ceiling_per_class=1.000,1.000,1.000,0.784,1.000,1.000,0.998,0.816,1.000,1.000
+rare_h10_seed1.npz
+  rare_classes=[2, 9]
+  holders_per_class=[22, 22, 10, 23, 23, 23, 23, 22, 22, 10]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=468/480.0/786
+  K=3 absence_per_class=0.470476,0.470476,0.726531,0.452381,0.452381,0.452381,0.452381,0.470476,0.470476,0.726531 expected_labels=4.855510
+  K=4 absence_per_class=0.363770,0.363770,0.651631,0.345115,0.345115,0.345115,0.345115,0.363770,0.363770,0.651631 expected_labels=5.861196
+  K=5 absence_per_class=0.280406,0.280406,0.583752,0.262431,0.262431,0.262431,0.262431,0.280406,0.280406,0.583752 expected_labels=6.661144
+  random30: sum=14728 min_online=17 ceiling_per_class=1.000,1.000,0.960,1.000,1.000,1.000,1.000,1.000,1.000,0.968
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,0.500,1.000,1.000,1.000,1.000,1.000,1.000,0.500
+  rare_low: sum=19426 min_online=23 ceiling_per_class=1.000,1.000,0.766,1.000,1.000,1.000,1.000,1.000,1.000,0.800
+rare_h10_seed2.npz
+  rare_classes=[5, 7]
+  holders_per_class=[23, 22, 23, 22, 23, 10, 22, 10, 23, 22]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=468/480.0/786
+  K=3 absence_per_class=0.452381,0.470476,0.452381,0.470476,0.452381,0.726531,0.470476,0.726531,0.452381,0.470476 expected_labels=4.855510
+  K=4 absence_per_class=0.345115,0.363770,0.345115,0.363770,0.345115,0.651631,0.363770,0.651631,0.345115,0.363770 expected_labels=5.861196
+  K=5 absence_per_class=0.262431,0.280406,0.262431,0.280406,0.262431,0.583752,0.280406,0.583752,0.262431,0.280406 expected_labels=6.661144
+  random30: sum=14966 min_online=17 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.962,0.996,0.978,1.000,0.998
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.500,1.000,0.500,1.000,1.000
+  rare_low: sum=19552 min_online=28 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.776,1.000,0.806,1.000,1.000
+rare_h20_seed0.npz
+  rare_classes=[3, 7]
+  holders_per_class=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=540/540.0/540
+  K=3 absence_per_class=0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101 expected_labels=4.918986
+  K=4 absence_per_class=0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338 expected_labels=5.966618
+  K=5 absence_per_class=0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309 expected_labels=6.806906
+  random30: sum=15016 min_online=18 ceiling_per_class=1.000,0.998,1.000,0.998,0.998,0.998,1.000,1.000,0.998,0.998
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,0.500,1.000,1.000,1.000,0.500,1.000,1.000
+  rare_low: sum=16472 min_online=19 ceiling_per_class=1.000,1.000,1.000,0.968,1.000,1.000,0.998,0.976,0.998,1.000
+rare_h20_seed1.npz
+  rare_classes=[2, 9]
+  holders_per_class=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=540/540.0/540
+  K=3 absence_per_class=0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101 expected_labels=4.918986
+  K=4 absence_per_class=0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338 expected_labels=5.966618
+  K=5 absence_per_class=0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309 expected_labels=6.806906
+  random30: sum=14728 min_online=17 ceiling_per_class=0.998,1.000,0.998,1.000,1.000,1.000,0.994,1.000,0.996,0.998
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,0.500,1.000,1.000,1.000,1.000,1.000,1.000,0.500
+  rare_low: sum=16365 min_online=20 ceiling_per_class=1.000,1.000,0.956,1.000,1.000,1.000,1.000,1.000,1.000,0.966
+rare_h20_seed2.npz
+  rare_classes=[5, 7]
+  holders_per_class=[20, 20, 20, 20, 20, 20, 20, 20, 20, 20]
+  samples_per_class=[5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400, 5400]
+  client_size_min/median/max=540/540.0/540
+  K=3 absence_per_class=0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101,0.508101 expected_labels=4.918986
+  K=4 absence_per_class=0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338,0.403338 expected_labels=5.966618
+  K=5 absence_per_class=0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309,0.319309 expected_labels=6.806906
+  random30: sum=14966 min_online=17 ceiling_per_class=0.996,1.000,1.000,1.000,1.000,0.998,0.994,1.000,0.998,1.000
+  periodic: sum=25000 min_online=50 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.500,1.000,0.500,1.000,1.000
+  rare_low: sum=16549 min_online=22 ceiling_per_class=1.000,1.000,1.000,1.000,1.000,0.964,0.998,0.946,1.000,1.000
