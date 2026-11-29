@@ -1,0 +1,66 @@
+{
+  "policy": "rare-holder-first-draw-rms-relative-to-online-uniform-v1",
+  "beta": 0.0001,
+  "candidates": [
+    0.0001,
+    0.0009,
+    0.0018,
+    0.0036,
+    0.008,
+    0.009,
+    0.01
+  ],
+  "simulations": 840,
+  "selector_seed_offset": 1000,
+  "source_sha256": "b477e17e8320a25a40d7a6497f47c378c4dce56fed81ec76ff6ebe27672776b1",
+  "calibration_sha256": "ba0ec9cf195deab58ab8a42129f1700104213aa2806d01925b57633a6e58c575",
+  "reference_sha256": {
+    "cifar10": "3277c88c5b6cbe077dd529070b3180c8145de6e8adf456f23f064d97b3444271",
+    "fashion_mnist": "9c488841b8d217916fea25dcccd0d6e9c8ba24c7d67f7646bc945d586f5a14cb"
+  },
+  "ranking": [
+    {
+      "beta": 0.0001,
+      "objective": 0.10749169742707967,
+      "runs": 120,
+      "rare_max_gap": 41.4375
+    },
+    {
+      "beta": 0.0009,
+      "objective": 0.12977915091387782,
+      "runs": 120,
+      "rare_max_gap": 46.18333333333333
+    },
+    {
+      "beta": 0.0018,
+      "objective": 0.22904530690154745,
+      "runs": 120,
+      "rare_max_gap": 51.5
+    },
+    {
+      "beta": 0.0036,
+      "objective": 0.7627321213576634,
+      "runs": 120,
+      "rare_max_gap": 75.02916666666667
+    },
+    {
+      "beta": 0.008,
+      "objective": 5.480477421825136,
+      "runs": 120,
+      "rare_max_gap": 205.3875
+    },
+    {
+      "beta": 0.009,
+      "objective": 6.154700987006511,
+      "runs": 120,
+      "rare_max_gap": 230.7125
+    },
+    {
+      "beta": 0.01,
+      "objective": 6.596472667653348,
+      "runs": 120,
+      "rare_max_gap": 250.4125
+    }
+  ],
+  "trial_csv_sha256": "d9835aaf92cb82c1bcff46e05713d1c7682728805447f441be58ba8a0489490e"
+}
