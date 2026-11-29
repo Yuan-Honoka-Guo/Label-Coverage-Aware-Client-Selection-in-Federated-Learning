@@ -1,0 +1,11 @@
+name: cs260d-baselines
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy
+      - matplotlib
+# Install PyTorch separately for the target GPU/driver (see reproduce.md).
+# This is a portable starter environment, not the original version lock.
