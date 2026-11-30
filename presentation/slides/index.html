@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Label-Coverage-Aware Client Selection in Federated Learning</title>
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="problem" data-background-color="#102B39" data-timing="30">
+<div class="slide-scene" style="background:#102B39">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="721" y="137" width="491" height="371" fill="#193C49"/><rect x="855" y="254" width="48" height="42" fill="#CBDDE1"/><rect x="855" y="312" width="48" height="42" fill="#96E1C9"/><rect x="917" y="254" width="48" height="42" fill="#CBDDE1"/><rect x="917" y="312" width="48" height="42" fill="#102B39"/><rect x="979" y="254" width="48" height="42" fill="#CBDDE1"/><rect x="979" y="312" width="48" height="42" fill="#102B39"/><rect x="1041" y="254" width="48" height="42" fill="#CBDDE1"/><rect x="1041" y="312" width="48" height="42" fill="#102B39"/><rect x="1103" y="254" width="48" height="42" fill="#CBDDE1"/><rect x="1103" y="312" width="48" height="42" fill="#102B39"/><rect x="922" y="375" width="222" height="2" fill="#96E1C9"/><rect x="68" y="652" width="1144" height="1" fill="#193C49"/></svg>
+<p class="placed-text kicker" style="left:72px;top:72px;width:620px;height:25px;font-size:17px;color:#96E1C9;font-weight:700;text-align:left"><span>CS260D  /  RESEARCH PROJECT</span></p>
+<h1 class="placed-text h1" style="left:72px;top:146px;width:630px;height:197px;font-size:60px;color:#FFFFFF;font-weight:700;text-align:left"><span>Can a label disappear<br>from training?</span></h1>
+<p class="placed-text " style="left:75px;top:390px;width:598px;height:90px;font-size:31px;color:#CBDDE1;font-weight:400;text-align:left"><span>Label-coverage-aware client selection<br>in federated learning</span></p>
+<p class="placed-text " style="left:752px;top:160px;width:420px;height:29px;font-size:17px;color:#96E1C9;font-weight:700;text-align:left"><span>LABELS IN SELECTED CLIENTS</span></p>
+<p class="placed-text " style="left:855px;top:215px;width:48px;height:28px;font-size:16px;color:#CBDDE1;font-weight:400;text-align:center"><span>1</span></p>
+<p class="placed-text " style="left:855px;top:254px;width:48px;height:42px;font-size:20px;color:#102B39;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:855px;top:312px;width:48px;height:42px;font-size:20px;color:#102B39;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:917px;top:215px;width:48px;height:28px;font-size:16px;color:#CBDDE1;font-weight:400;text-align:center"><span>2</span></p>
+<p class="placed-text " style="left:917px;top:254px;width:48px;height:42px;font-size:20px;color:#102B39;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:917px;top:312px;width:48px;height:42px;font-size:20px;color:#CBDDE1;font-weight:700;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:979px;top:215px;width:48px;height:28px;font-size:16px;color:#CBDDE1;font-weight:400;text-align:center"><span>3</span></p>
+<p class="placed-text " style="left:979px;top:254px;width:48px;height:42px;font-size:20px;color:#102B39;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:979px;top:312px;width:48px;height:42px;font-size:20px;color:#CBDDE1;font-weight:700;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:1041px;top:215px;width:48px;height:28px;font-size:16px;color:#CBDDE1;font-weight:400;text-align:center"><span>4</span></p>
+<p class="placed-text " style="left:1041px;top:254px;width:48px;height:42px;font-size:20px;color:#102B39;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:1041px;top:312px;width:48px;height:42px;font-size:20px;color:#CBDDE1;font-weight:700;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:1103px;top:215px;width:48px;height:28px;font-size:16px;color:#CBDDE1;font-weight:400;text-align:center"><span>5</span></p>
+<p class="placed-text " style="left:1103px;top:254px;width:48px;height:42px;font-size:20px;color:#102B39;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:1103px;top:312px;width:48px;height:42px;font-size:20px;color:#CBDDE1;font-weight:700;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:752px;top:215px;width:99px;height:28px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:left"><span>Round</span></p>
+<p class="placed-text " style="left:752px;top:254px;width:99px;height:42px;font-size:18px;color:#FFFFFF;font-weight:700;text-align:left"><span>Common</span></p>
+<p class="placed-text " style="left:752px;top:312px;width:99px;height:42px;font-size:18px;color:#FFFFFF;font-weight:700;text-align:left"><span>Rare</span></p>
+<p class="placed-text " style="left:888px;top:390px;width:291px;height:32px;font-size:18px;color:#96E1C9;font-weight:700;text-align:center"><span>4 consecutive missed rounds</span></p>
+<p class="placed-text " style="left:752px;top:456px;width:395px;height:28px;font-size:16px;color:#CBDDE1;font-weight:400;text-align:left"><span>Illustrative sequence</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#CBDDE1;font-weight:400;text-align:left"><span>CS260D Project Team</span></p>
+
+</div>
+<aside class="notes"><p>[~30 s]</p><p>Every training round, the server can only ask a few clients to send updates. In this sketch, the common label appears every round. The rare label appears in round one, then goes missing for four rounds. The data is still on the clients that hold it. Our project asks whether remembering these gaps can help the server choose better. The sketch is an illustration.</p></aside>
+</section>
+<section id="concentration" data-background-color="#F8FAF9" data-timing="60">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="183" width="1144" height="135" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="402" y="243" width="103" height="47" fill="#EBF2F3"/><rect x="529" y="243" width="103" height="47" fill="#EBF2F3"/><rect x="656" y="243" width="103" height="47" fill="#EBF2F3"/><rect x="783" y="243" width="103" height="47" fill="#EBF2F3"/><rect x="910" y="243" width="103" height="47" fill="#EBF2F3"/><rect x="1037" y="243" width="103" height="47" fill="#EBF2F3"/><rect x="68" y="338" width="1144" height="135" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="402" y="398" width="103" height="47" fill="#F8FAF9"/><rect x="529" y="398" width="103" height="47" fill="#DDF2EA"/><rect x="656" y="398" width="103" height="47" fill="#F8FAF9"/><rect x="783" y="398" width="103" height="47" fill="#F8FAF9"/><rect x="910" y="398" width="103" height="47" fill="#DDF2EA"/><rect x="1037" y="398" width="103" height="47" fill="#F8FAF9"/><rect x="68" y="508" width="1144" height="101" fill="#DDF2EA"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>1  /  Define the problem</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>Equal sample counts can still produce gaps</span></h2>
+<p class="placed-text " style="left:92px;top:206px;width:277px;height:39px;font-size:28px;color:#173344;font-weight:700;text-align:left"><span>Common label A</span></p>
+<p class="placed-text " style="left:92px;top:252px;width:277px;height:29px;font-size:19px;color:#4A6472;font-weight:400;text-align:left"><span>12 images · 6 holders</span></p>
+<p class="placed-text " style="left:402px;top:206px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 1</span></p>
+<p class="placed-text " style="left:402px;top:243px;width:103px;height:47px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>2</span></p>
+<p class="placed-text " style="left:529px;top:206px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 2</span></p>
+<p class="placed-text " style="left:529px;top:243px;width:103px;height:47px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>2</span></p>
+<p class="placed-text " style="left:656px;top:206px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 3</span></p>
+<p class="placed-text " style="left:656px;top:243px;width:103px;height:47px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>2</span></p>
+<p class="placed-text " style="left:783px;top:206px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 4</span></p>
+<p class="placed-text " style="left:783px;top:243px;width:103px;height:47px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>2</span></p>
+<p class="placed-text " style="left:910px;top:206px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 5</span></p>
+<p class="placed-text " style="left:910px;top:243px;width:103px;height:47px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>2</span></p>
+<p class="placed-text " style="left:1037px;top:206px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 6</span></p>
+<p class="placed-text " style="left:1037px;top:243px;width:103px;height:47px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>2</span></p>
+<p class="placed-text " style="left:92px;top:361px;width:277px;height:39px;font-size:28px;color:#086E61;font-weight:700;text-align:left"><span>Rare label R</span></p>
+<p class="placed-text " style="left:92px;top:407px;width:277px;height:29px;font-size:19px;color:#4A6472;font-weight:400;text-align:left"><span>12 images · 2 holders</span></p>
+<p class="placed-text " style="left:402px;top:361px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 1</span></p>
+<p class="placed-text " style="left:402px;top:398px;width:103px;height:47px;font-size:20px;color:#4A6472;font-weight:700;text-align:center"><span>0</span></p>
+<p class="placed-text " style="left:529px;top:361px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 2</span></p>
+<p class="placed-text " style="left:529px;top:398px;width:103px;height:47px;font-size:20px;color:#086E61;font-weight:700;text-align:center"><span>6</span></p>
+<p class="placed-text " style="left:656px;top:361px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 3</span></p>
+<p class="placed-text " style="left:656px;top:398px;width:103px;height:47px;font-size:20px;color:#4A6472;font-weight:700;text-align:center"><span>0</span></p>
+<p class="placed-text " style="left:783px;top:361px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 4</span></p>
+<p class="placed-text " style="left:783px;top:398px;width:103px;height:47px;font-size:20px;color:#4A6472;font-weight:700;text-align:center"><span>0</span></p>
+<p class="placed-text " style="left:910px;top:361px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 5</span></p>
+<p class="placed-text " style="left:910px;top:398px;width:103px;height:47px;font-size:20px;color:#086E61;font-weight:700;text-align:center"><span>6</span></p>
+<p class="placed-text " style="left:1037px;top:361px;width:103px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Client 6</span></p>
+<p class="placed-text " style="left:1037px;top:398px;width:103px;height:47px;font-size:20px;color:#4A6472;font-weight:700;text-align:center"><span>0</span></p>
+<p class="placed-text " style="left:92px;top:526px;width:1096px;height:39px;font-size:27px;color:#086E61;font-weight:700;text-align:left"><span>If both R holders are offline, R cannot enter training that round.</span></p>
+<p class="placed-text " style="left:92px;top:565px;width:1096px;height:28px;font-size:20px;color:#173344;font-weight:400;text-align:left"><span>A small selection budget can also miss R when a holder is online.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Illustrative counts  ·  Project source · HANDOFF, experimental design and availability traces</span></p>
+
+</div>
+<aside class="notes"><p>[~60 s]</p><p>Rare has a specific meaning in our setup. It describes how many clients hold a label. In this example, both labels have twelve images. A is spread across six clients, while R is concentrated on just two. If those two are offline, or if a small selection misses them, this round has no R examples. Missing that label is therefore much easier even with identical global counts. In the controlled splits we vary label concentration. We also use an availability condition in which the rare-label holders are less likely to be online. This combines a data problem with a scheduling problem.</p></aside>
+</section>
+<section id="priorities" data-background-color="#F8FAF9" data-timing="55">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="166" width="1144" height="297" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="474" y="272" width="49" height="42" fill="#EBF2F3"/><rect x="531" y="272" width="49" height="42" fill="#DDF2EA"/><rect x="616" y="272" width="49" height="42" fill="#EBF2F3"/><rect x="673" y="272" width="49" height="42" fill="#EBF2F3"/><rect x="758" y="272" width="49" height="42" fill="#EBF2F3"/><rect x="815" y="272" width="49" height="42" fill="#EBF2F3"/><rect x="900" y="272" width="49" height="42" fill="#EBF2F3"/><rect x="957" y="272" width="49" height="42" fill="#EBF2F3"/><rect x="1042" y="272" width="49" height="42" fill="#EBF2F3"/><rect x="1099" y="272" width="49" height="42" fill="#EBF2F3"/><rect x="474" y="340" width="49" height="42" fill="#EBF2F3"/><rect x="531" y="340" width="49" height="42" fill="#DDF2EA"/><rect x="616" y="340" width="49" height="42" fill="#EBF2F3"/><rect x="673" y="340" width="49" height="42" fill="#EBF2F3"/><rect x="758" y="340" width="49" height="42" fill="#EBF2F3"/><rect x="815" y="340" width="49" height="42" fill="#DDF2EA"/><rect x="900" y="340" width="49" height="42" fill="#EBF2F3"/><rect x="957" y="340" width="49" height="42" fill="#EBF2F3"/><rect x="1042" y="340" width="49" height="42" fill="#EBF2F3"/><rect x="1099" y="340" width="49" height="42" fill="#DDF2EA"/><rect x="68" y="492" width="1144" height="113" fill="#102B39"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>1  /  Define the problem</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>What does a single round miss?</span></h2>
+<p class="placed-text " style="left:93px;top:182px;width:682px;height:37px;font-size:26px;color:#173344;font-weight:700;text-align:left"><span>Two labels per round in both histories</span></p>
+<p class="placed-text " style="left:474px;top:225px;width:112px;height:26px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Round 1</span></p>
+<p class="placed-text " style="left:616px;top:225px;width:112px;height:26px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Round 2</span></p>
+<p class="placed-text " style="left:758px;top:225px;width:112px;height:26px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Round 3</span></p>
+<p class="placed-text " style="left:900px;top:225px;width:112px;height:26px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Round 4</span></p>
+<p class="placed-text " style="left:1042px;top:225px;width:112px;height:26px;font-size:17px;color:#4A6472;font-weight:400;text-align:center"><span>Round 5</span></p>
+<p class="placed-text " style="left:93px;top:272px;width:358px;height:42px;font-size:24px;color:#173344;font-weight:700;text-align:left"><span>R absent for four rounds</span></p>
+<p class="placed-text " style="left:474px;top:272px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:531px;top:272px;width:49px;height:42px;font-size:20px;color:#086E61;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:616px;top:272px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:673px;top:272px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>B</span></p>
+<p class="placed-text " style="left:758px;top:272px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:815px;top:272px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>B</span></p>
+<p class="placed-text " style="left:900px;top:272px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:957px;top:272px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>B</span></p>
+<p class="placed-text " style="left:1042px;top:272px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:1099px;top:272px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>B</span></p>
+<p class="placed-text " style="left:93px;top:340px;width:358px;height:42px;font-size:24px;color:#173344;font-weight:700;text-align:left"><span>R returns every other round</span></p>
+<p class="placed-text " style="left:474px;top:340px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:531px;top:340px;width:49px;height:42px;font-size:20px;color:#086E61;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:616px;top:340px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:673px;top:340px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>B</span></p>
+<p class="placed-text " style="left:758px;top:340px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:815px;top:340px;width:49px;height:42px;font-size:20px;color:#086E61;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:900px;top:340px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:957px;top:340px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>B</span></p>
+<p class="placed-text " style="left:1042px;top:340px;width:49px;height:42px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>A</span></p>
+<p class="placed-text " style="left:1099px;top:340px;width:49px;height:42px;font-size:20px;color:#086E61;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:93px;top:410px;width:1092px;height:29px;font-size:18px;color:#4A6472;font-weight:400;text-align:left"><span>A and B are common labels. R is the rare label.</span></p>
+<p class="placed-text " style="left:91px;top:507px;width:1079px;height:27px;font-size:18px;color:#96E1C9;font-weight:700;text-align:left"><span>Research question</span></p>
+<p class="placed-text " style="left:91px;top:536px;width:1079px;height:59px;font-size:25px;color:#FFFFFF;font-weight:700;text-align:left"><span>With the same client budget, can selection use label history<br>to improve rare-label coverage and learning?</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Illustrative histories  ·  Related work  ·  Zhang et al., ICML 2023  ·  Zeng et al., AISTATS 2026</span></p>
+
+</div>
+<aside class="notes"><p>[~55 s]</p><p>Fed-CBS asks how to reduce class imbalance in the combined selected data. Related work also distinguishes class skew from label missingness. Our immediate control, Coverage Greedy, counts the different labels added in the current round. See the two histories. Both cover two labels in every round, but R disappears for four rounds in the upper row and comes back repeatedly in the lower row. The per-round label count cannot distinguish those histories. That difference motivates our question: with the same number of clients per round, can selection that uses the recent history improve coverage and learning?</p></aside>
+</section>
+<section id="hypotheses" data-background-color="#F8FAF9" data-timing="50">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="164" width="1144" height="104" fill="#DDF2EA"/><rect x="68" y="311" width="560" height="236" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="68" y="311" width="560" height="4" fill="#086E61"/><rect x="652" y="311" width="560" height="236" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="652" y="311" width="560" height="4" fill="#086E61"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>2  /  Method and hypothesis</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>Give long-missing labels more weight</span></h2>
+<p class="placed-text " style="left:91px;top:180px;width:438px;height:33px;font-size:25px;color:#086E61;font-weight:700;text-align:left"><span>A rare holder comes online</span></p>
+<p class="placed-text " style="left:91px;top:219px;width:1086px;height:33px;font-size:23px;color:#173344;font-weight:400;text-align:left"><span>Use the label’s absence history to decide whether to select it.</span></p>
+<p class="placed-text " style="left:92px;top:335px;width:512px;height:28px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>H1 · COVERAGE</span></p>
+<p class="placed-text " style="left:92px;top:378px;width:512px;height:54px;font-size:41px;color:#173344;font-weight:700;text-align:left"><span>Shorter gaps</span></p>
+<p class="placed-text " style="left:92px;top:451px;width:512px;height:66px;font-size:25px;color:#4A6472;font-weight:400;text-align:left"><span>Reduce the longest time a rare<br>label stays out of training.</span></p>
+<p class="placed-text " style="left:676px;top:335px;width:512px;height:28px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>H2 · LEARNING</span></p>
+<p class="placed-text " style="left:676px;top:378px;width:512px;height:54px;font-size:41px;color:#173344;font-weight:700;text-align:left"><span>Higher rare accuracy</span></p>
+<p class="placed-text " style="left:676px;top:451px;width:512px;height:66px;font-size:25px;color:#4A6472;font-weight:400;text-align:left"><span>Improve test accuracy on the<br>designated rare classes.</span></p>
+<p class="placed-text " style="left:68px;top:578px;width:1144px;height:37px;font-size:22px;color:#173344;font-weight:700;text-align:left"><span>Both predictions are relative to Coverage Greedy under the same client budget.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Project source · REPRODUCE, selector definitions</span></p>
+
+</div>
+<aside class="notes"><p>[~50 s]</p><p>Our method keeps a count of consecutive misses for each label, and it gives a higher score to a candidate who can add a long-missing label. When a rare holder comes online, the extra weight makes that opportunity more likely to be used. Relative to Coverage Greedy, we expect two effects under the same participation budget. First, the longest rare-label gap should get shorter. Second, the model should classify rare labels more accurately. The first is a direct prediction about the schedule. The second is a separate prediction about learning, which we measure on held-out test data.</p></aside>
+</section>
+<section id="selection-example" data-background-color="#F8FAF9" data-timing="70">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="214" width="560" height="260" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="90" y="313" width="51" height="41" fill="#EBF2F3"/><rect x="90" y="370" width="516" height="1" fill="#D5E1E2"/><rect x="652" y="214" width="560" height="260" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="674" y="313" width="51" height="41" fill="#DDF2EA"/><rect x="674" y="370" width="516" height="1" fill="#D5E1E2"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>2  /  Method and hypothesis</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>Walk through one selection</span></h2>
+<p class="placed-text " style="left:68px;top:150px;width:1144px;height:35px;font-size:22px;color:#4A6472;font-weight:400;text-align:left"><span>Round 6  ·  Filling one remaining slot  ·  A is already covered</span></p>
+<p class="placed-text " style="left:90px;top:230px;width:503px;height:36px;font-size:27px;color:#173344;font-weight:700;text-align:left"><span>Client 1</span></p>
+<p class="placed-text " style="left:90px;top:273px;width:503px;height:31px;font-size:21px;color:#4A6472;font-weight:400;text-align:left"><span>Known labels  ·  A + B</span></p>
+<p class="placed-text " style="left:90px;top:313px;width:51px;height:41px;font-size:20px;color:#173344;font-weight:700;text-align:center"><span>B</span></p>
+<p class="placed-text " style="left:160px;top:316px;width:412px;height:34px;font-size:22px;color:#173344;font-weight:400;text-align:left"><span>Seen last round</span></p>
+<p class="placed-text " style="left:90px;top:388px;width:233px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:left"><span>Coverage Greedy</span></p>
+<p class="placed-text " style="left:90px;top:416px;width:233px;height:44px;font-size:35px;color:#173344;font-weight:700;text-align:left"><span>1</span></p>
+<p class="placed-text  fragment" data-fragment-index="0" style="left:347px;top:388px;width:234px;height:28px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>Ours</span></p>
+<p class="placed-text  fragment" data-fragment-index="0" style="left:347px;top:416px;width:234px;height:44px;font-size:35px;color:#086E61;font-weight:700;text-align:left"><span>1</span></p>
+<p class="placed-text " style="left:674px;top:230px;width:503px;height:36px;font-size:27px;color:#173344;font-weight:700;text-align:left"><span>Client 2</span></p>
+<p class="placed-text " style="left:674px;top:273px;width:503px;height:31px;font-size:21px;color:#4A6472;font-weight:400;text-align:left"><span>Known labels  ·  A + R</span></p>
+<p class="placed-text " style="left:674px;top:313px;width:51px;height:41px;font-size:20px;color:#086E61;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:744px;top:316px;width:412px;height:34px;font-size:22px;color:#173344;font-weight:400;text-align:left"><span>Missing for 4 rounds</span></p>
+<p class="placed-text " style="left:674px;top:388px;width:233px;height:28px;font-size:17px;color:#4A6472;font-weight:400;text-align:left"><span>Coverage Greedy</span></p>
+<p class="placed-text " style="left:674px;top:416px;width:233px;height:44px;font-size:35px;color:#173344;font-weight:700;text-align:left"><span>1</span></p>
+<p class="placed-text  fragment" data-fragment-index="0" style="left:931px;top:388px;width:234px;height:28px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>Ours</span></p>
+<p class="placed-text  fragment" data-fragment-index="0" style="left:931px;top:416px;width:234px;height:44px;font-size:35px;color:#086E61;font-weight:700;text-align:left"><span>5</span></p>
+<p class="placed-text " style="left:68px;top:506px;width:1144px;height:38px;font-size:25px;color:#173344;font-weight:700;text-align:left"><span>Weight = 1 + consecutive missed rounds, capped at W = 10.</span></p>
+<p class="placed-text " style="left:68px;top:554px;width:1144px;height:35px;font-size:23px;color:#4A6472;font-weight:400;text-align:left"><span>When R returns, its missed-round count resets to zero.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Illustrative candidates  ·  Project source · flsim/selectors.py</span></p>
+
+</div>
+<aside class="notes"><p>[~70 s]</p><p>Return to the first example. We are about to fill a remaining slot in round six. A is already covered by a client selected earlier in this round. Both candidates are online and known. The first adds B, which appeared in the previous round. The second adds R, which was last seen in round one. Coverage Greedy gives both candidates one point, because each adds one new label. [click] Our score assigns B one point and R five, so we select the second candidate. In general we add one to the count of consecutive misses and cap this weight at W, which is ten in our experiments. We count each label once per round when scoring known clients. When R appears in the selected set, its miss counter resets to zero for the next round.</p></aside>
+</section>
+<section id="round-flow" data-background-color="#F8FAF9" data-timing="60">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="190" width="352" height="217" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="464" y="190" width="352" height="217" fill="#DDF2EA" stroke="#086E61"/><rect x="860" y="190" width="352" height="217" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="68" y="442" width="1144" height="150" fill="#EBF2F3"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>2  /  Method and hypothesis</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>What the server knows and when</span></h2>
+<p class="placed-text " style="left:87px;top:212px;width:314px;height:46px;font-size:29px;color:#173344;font-weight:700;text-align:left"><span>Online clients</span></p>
+<p class="placed-text " style="left:87px;top:279px;width:314px;height:108px;font-size:22px;color:#173344;font-weight:400;text-align:left"><span>Restrict the candidate set<br>to clients online this round.</span></p>
+<p class="placed-text " style="left:420px;top:256px;width:44px;height:48px;font-size:30px;color:#086E61;font-weight:700;text-align:center"><span>→</span></p>
+<p class="placed-text " style="left:483px;top:212px;width:314px;height:46px;font-size:29px;color:#173344;font-weight:700;text-align:left"><span>Select up to K</span></p>
+<p class="placed-text " style="left:483px;top:279px;width:314px;height:108px;font-size:22px;color:#173344;font-weight:400;text-align:left"><span>Explore an unknown client.<br>Score known clients by<br>new weighted coverage.</span></p>
+<p class="placed-text " style="left:816px;top:256px;width:44px;height:48px;font-size:30px;color:#086E61;font-weight:700;text-align:center"><span>→</span></p>
+<p class="placed-text " style="left:879px;top:212px;width:314px;height:46px;font-size:29px;color:#173344;font-weight:700;text-align:left"><span>Train and observe</span></p>
+<p class="placed-text " style="left:879px;top:279px;width:314px;height:108px;font-size:22px;color:#173344;font-weight:400;text-align:left"><span>Receive label histograms<br>from participants. Update<br>missed-round counts.</span></p>
+<p class="placed-text " style="left:92px;top:455px;width:1096px;height:36px;font-size:26px;color:#173344;font-weight:700;text-align:left"><span>Same exploration rule as Coverage Greedy</span></p>
+<p class="placed-text " style="left:92px;top:498px;width:1096px;height:32px;font-size:21px;color:#173344;font-weight:400;text-align:left"><span>Warm-up prioritizes unknown clients. After warm-up, reserve one slot if an unknown client is online.</span></p>
+<p class="placed-text " style="left:92px;top:539px;width:1096px;height:32px;font-size:21px;color:#086E61;font-weight:700;text-align:left"><span>W = 1 gives all labels equal weight and recovers Coverage Greedy.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Project source · REPRODUCE and flsim/selectors.py</span></p>
+
+</div>
+<aside class="notes"><p>[~60 s]</p><p>Each round starts with the online clients. The selector only has a label histogram for a client that has participated before. During warm-up we prioritize unknown clients. After warm-up we explore one unknown client when available, then use the weighted coverage rule for the remaining slots. The exploration slot contributes no predicted coverage in that round. After local training the server receives actual histograms and updates each label’s absence count. These operations are the same for Coverage Greedy. Setting W to one gives every label weight one and recovers that control. This is why we compare to it when we ask what history contributes. Some other baselines, including the class-balance oracle, have upfront access to all client histograms.</p></aside>
+</section>
+<section id="experiments" data-background-color="#F8FAF9" data-timing="55">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="163" width="268" height="144" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="360" y="163" width="268" height="144" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="652" y="163" width="268" height="144" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="944" y="163" width="268" height="144" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="68" y="322" width="1144" height="75" fill="#102B39"/><rect x="68" y="423" width="560" height="150" fill="#DDF2EA"/><rect x="88" y="443" width="60" height="42" fill="#086E61"/><rect x="652" y="423" width="560" height="150" fill="#DDF2EA"/><rect x="672" y="443" width="60" height="42" fill="#086E61"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>3  /  Conduct experiments</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>How we test the hypotheses</span></h2>
+<p class="placed-text " style="left:80px;top:175px;width:244px;height:38px;font-size:24px;color:#173344;font-weight:700;text-align:center"><span>2 datasets</span></p>
+<p class="placed-text " style="left:76px;top:223px;width:252px;height:57px;font-size:19px;color:#4A6472;font-weight:400;text-align:center"><span>CIFAR-10 and<br>FashionMNIST</span></p>
+<p class="placed-text " style="left:336px;top:209px;width:24px;height:37px;font-size:21px;color:#086E61;font-weight:700;text-align:center"><span>×</span></p>
+<p class="placed-text " style="left:372px;top:175px;width:244px;height:38px;font-size:24px;color:#173344;font-weight:700;text-align:center"><span>5 partitions</span></p>
+<p class="placed-text " style="left:368px;top:223px;width:252px;height:57px;font-size:19px;color:#4A6472;font-weight:400;text-align:center"><span>Client label breadth<br>and concentration</span></p>
+<p class="placed-text " style="left:628px;top:209px;width:24px;height:37px;font-size:21px;color:#086E61;font-weight:700;text-align:center"><span>×</span></p>
+<p class="placed-text " style="left:664px;top:175px;width:244px;height:38px;font-size:24px;color:#173344;font-weight:700;text-align:center"><span>2 budgets</span></p>
+<p class="placed-text " style="left:660px;top:223px;width:252px;height:57px;font-size:19px;color:#4A6472;font-weight:400;text-align:center"><span>3 or 5 clients<br>per round</span></p>
+<p class="placed-text " style="left:920px;top:209px;width:24px;height:37px;font-size:21px;color:#086E61;font-weight:700;text-align:center"><span>×</span></p>
+<p class="placed-text " style="left:956px;top:175px;width:244px;height:38px;font-size:24px;color:#173344;font-weight:700;text-align:center"><span>2 online settings</span></p>
+<p class="placed-text " style="left:952px;top:223px;width:252px;height:57px;font-size:19px;color:#4A6472;font-weight:400;text-align:center"><span>Always online or lower<br>rare-holder availability</span></p>
+<p class="placed-text " style="left:90px;top:330px;width:1100px;height:56px;font-size:32px;color:#FFFFFF;font-weight:700;text-align:center"><span>40 settings × 10 methods × 3 seeds = 1,200 training runs</span></p>
+<p class="placed-text " style="left:88px;top:443px;width:60px;height:42px;font-size:20px;color:#FFFFFF;font-weight:700;text-align:center"><span>H1</span></p>
+<p class="placed-text " style="left:164px;top:440px;width:444px;height:43px;font-size:26px;color:#173344;font-weight:700;text-align:left"><span>Rare Max Gap ↓</span></p>
+<p class="placed-text " style="left:164px;top:490px;width:445px;height:57px;font-size:21px;color:#173344;font-weight:400;text-align:left"><span>Longest consecutive absence<br>for a rare label.</span></p>
+<p class="placed-text " style="left:672px;top:443px;width:60px;height:42px;font-size:20px;color:#FFFFFF;font-weight:700;text-align:center"><span>H2</span></p>
+<p class="placed-text " style="left:748px;top:440px;width:444px;height:43px;font-size:26px;color:#173344;font-weight:700;text-align:left"><span>Rare Accuracy ↑</span></p>
+<p class="placed-text " style="left:748px;top:490px;width:445px;height:57px;font-size:21px;color:#173344;font-weight:400;text-align:left"><span>Mean test accuracy on rare labels<br>over the final 10 evaluations.</span></p>
+<p class="placed-text " style="left:68px;top:594px;width:1144px;height:30px;font-size:18px;color:#4A6472;font-weight:400;text-align:left"><span>Shared protocol  ·  100 clients · 500 rounds · 10 local SGD steps · equal-weight FedAvg</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Project sources · REPRODUCE and core_analysis/summary_table_all.md</span></p>
+
+</div>
+<aside class="notes"><p>[~55 s]</p><p>We ran the full core grid. It crosses two image datasets, five partitions with varied label concentration, two participation budgets and two availability conditions. That gives forty settings for each of ten methods, and we run three seeds per setting and method. Each run uses one hundred clients and five hundred rounds. Local steps and aggregation are matched across methods. For H1 we measure the longest continuous absence for each designated rare label, and average across those labels. For H2 we use test accuracy on those labels averaged over the final ten evaluations. The full grid also includes balanced-holder control partitions.</p></aside>
+</section>
+<section id="results" data-background-color="#F8FAF9" data-timing="60">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="522" width="368" height="63" fill="#DDF2EA"/><rect x="456" y="522" width="368" height="63" fill="#DDF2EA"/><rect x="844" y="522" width="368" height="63" fill="#DDF2EA"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>4  /  Analyze the results</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>Shorter gaps and higher rare-class accuracy</span></h2>
+<p class="placed-text " style="left:80px;top:528px;width:168px;height:49px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>CIFAR-10 rare</span></p>
+<p class="placed-text " style="left:241px;top:528px;width:180px;height:49px;font-size:24px;color:#086E61;font-weight:700;text-align:right"><span>+5.94 pp</span></p>
+<p class="placed-text " style="left:468px;top:528px;width:168px;height:49px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>FashionMNIST rare</span></p>
+<p class="placed-text " style="left:629px;top:528px;width:180px;height:49px;font-size:24px;color:#086E61;font-weight:700;text-align:right"><span>+22.59 pp</span></p>
+<p class="placed-text " style="left:856px;top:528px;width:168px;height:49px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>Max gap</span></p>
+<p class="placed-text " style="left:1017px;top:528px;width:180px;height:49px;font-size:24px;color:#086E61;font-weight:700;text-align:right"><span>−3.30 rounds</span></p>
+<p class="placed-text " style="left:68px;top:591px;width:1144px;height:27px;font-size:17px;color:#4A6472;font-weight:400;text-align:left"><span>Callouts compare with the best baseline per metric. Underlined values mark the best baselines.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Source · core_analysis/table1.csv  ·  20 settings per dataset  ·  Coverage pooled over 40  ·  3 seeds per setting and method</span></p>
+<table class="placed-table" style="left:68px;top:155px;width:1144px;height:338px;font-size:18px">
+<colgroup><col style="width:226px"><col style="width:147px"><col style="width:147px"><col style="width:162px"><col style="width:162px"><col style="width:133px"><col style="width:167px"></colgroup>
+<thead>
+<tr style="height:48px">
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:left;text-decoration:none">Method</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">CIFAR-10<br>Mean (%)</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">CIFAR-10<br>Rare (%)</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">FashionMNIST<br>Mean (%)</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">FashionMNIST<br>Rare (%)</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Presence<br>(%)</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Max gap<br>(rounds)</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height:29px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Random</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">17.32</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">3.68</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">50.06</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">23.84</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">19.89</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">40.85</td>
+</tr>
+<tr style="height:29px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Class-balance oracle</th>
+<td style="background:#EBF2F3;color:#086E61;font-weight:700;text-align:right;text-decoration:underline">22.05</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">5.30</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">53.32</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">23.04</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">20.48</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">219.58</td>
+</tr>
+<tr style="height:29px">
+<th scope="row" style="background:#E8EFF6;color:#173344;font-weight:700;text-align:left;text-decoration:none">Coverage Greedy</th>
+<td style="background:#E8EFF6;color:#173344;font-weight:400;text-align:right;text-decoration:none">21.99</td>
+<td style="background:#E8EFF6;color:#086E61;font-weight:700;text-align:right;text-decoration:underline">7.78</td>
+<td style="background:#E8EFF6;color:#086E61;font-weight:700;text-align:right;text-decoration:underline">56.41</td>
+<td style="background:#E8EFF6;color:#173344;font-weight:400;text-align:right;text-decoration:none">39.49</td>
+<td style="background:#E8EFF6;color:#086E61;font-weight:700;text-align:right;text-decoration:underline">33.05</td>
+<td style="background:#E8EFF6;color:#173344;font-weight:400;text-align:right;text-decoration:none">25.15</td>
+</tr>
+<tr style="height:29px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">RBCS-F</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">17.27</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">6.50</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">52.07</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">35.01</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">27.34</td>
+<td style="background:#EBF2F3;color:#086E61;font-weight:700;text-align:right;text-decoration:underline">14.02</td>
+</tr>
+<tr style="height:29px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Size-prop</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">17.25</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">6.11</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">52.03</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">38.72</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">29.50</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">19.87</td>
+</tr>
+<tr style="height:29px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Fed-CBS</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">20.77</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">5.64</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">54.08</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">33.24</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">26.85</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">34.58</td>
+</tr>
+<tr style="height:29px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">rpow-d</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">16.60</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">5.89</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">49.70</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">38.82</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">25.22</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">50.42</td>
+</tr>
+<tr style="height:29px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">FedEMD</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">17.41</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">3.92</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">50.15</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">26.62</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">20.09</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">37.48</td>
+</tr>
+<tr style="height:29px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">FedBudget</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">17.53</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">6.77</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">51.20</td>
+<td style="background:#FFFFFF;color:#086E61;font-weight:700;text-align:right;text-decoration:underline">39.80</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">29.71</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">38.26</td>
+</tr>
+<tr style="height:29px">
+<th scope="row" style="background:#DDF2EA;color:#086E61;font-weight:700;text-align:left;text-decoration:none">Ours (W = 10)</th>
+<td style="background:#DDF2EA;color:#086E61;font-weight:700;text-align:right;text-decoration:none">22.27</td>
+<td style="background:#DDF2EA;color:#086E61;font-weight:700;text-align:right;text-decoration:none">13.71</td>
+<td style="background:#DDF2EA;color:#086E61;font-weight:700;text-align:right;text-decoration:none">61.61</td>
+<td style="background:#DDF2EA;color:#086E61;font-weight:700;text-align:right;text-decoration:none">62.38</td>
+<td style="background:#DDF2EA;color:#086E61;font-weight:700;text-align:right;text-decoration:none">45.79</td>
+<td style="background:#DDF2EA;color:#086E61;font-weight:700;text-align:right;text-decoration:none">10.72</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="notes"><p>[~60 s]</p><p>This is the full grid and every baseline is here. Start on the right with the coverage hypothesis. The average longest rare-label gap is 10.72 rounds for our method, compared with 14.02 for the strongest baseline, RBCS-F. Then look across the two rare accuracy columns. Our gains over the strongest baseline are 5.94 percentage points on CIFAR-10 and 22.59 points on FashionMNIST. The strongest baseline varies by metric. The highlighted Coverage Greedy row is the direct control. The values are descriptive means. The overall CIFAR-10 advantage over the oracle is small, about 0.22 points.</p></aside>
+</section>
+<section id="analysis" data-background-color="#F8FAF9" data-timing="55">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="168" width="560" height="161" fill="#DDF2EA"/><rect x="652" y="168" width="560" height="161" fill="#DDF2EA"/><rect x="68" y="390" width="1144" height="156" fill="#F8E9DC"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>4  /  Analyze the results</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>Both predictions are supported overall</span></h2>
+<p class="placed-text " style="left:86px;top:181px;width:519px;height:28px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>H1 · COVERAGE</span></p>
+<p class="placed-text " style="left:86px;top:210px;width:211px;height:87px;font-size:63px;color:#086E61;font-weight:700;text-align:left"><span>36/40</span></p>
+<p class="placed-text " style="left:305px;top:220px;width:303px;height:35px;font-size:25px;color:#173344;font-weight:700;text-align:left"><span>Shorter max gap</span></p>
+<p class="placed-text " style="left:305px;top:265px;width:303px;height:30px;font-size:18px;color:#4A6472;font-weight:400;text-align:left"><span>4 tied · 0 longer</span></p>
+<p class="placed-text " style="left:670px;top:181px;width:519px;height:28px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>H2 · LEARNING</span></p>
+<p class="placed-text " style="left:670px;top:210px;width:211px;height:87px;font-size:63px;color:#086E61;font-weight:700;text-align:left"><span>36/40</span></p>
+<p class="placed-text " style="left:889px;top:220px;width:303px;height:35px;font-size:25px;color:#173344;font-weight:700;text-align:left"><span>Higher rare accuracy</span></p>
+<p class="placed-text " style="left:889px;top:265px;width:303px;height:30px;font-size:18px;color:#4A6472;font-weight:400;text-align:left"><span>4 lower · 0 tied</span></p>
+<p class="placed-text " style="left:68px;top:339px;width:1144px;height:31px;font-size:19px;color:#4A6472;font-weight:400;text-align:left"><span>Each setting compares Ours with Coverage Greedy.</span></p>
+<p class="placed-text " style="left:92px;top:403px;width:1096px;height:34px;font-size:23px;color:#904525;font-weight:700;text-align:left"><span>Counterexample to expecting both metrics to move together</span></p>
+<p class="placed-text " style="left:92px;top:443px;width:1081px;height:27px;font-size:18px;color:#173344;font-weight:400;text-align:left"><span>CIFAR-10  ·  two rare-label holders per class  ·  K = 5  ·  always online</span></p>
+<p class="placed-text " style="left:92px;top:481px;width:515px;height:41px;font-size:25px;color:#173344;font-weight:700;text-align:left"><span>Max gap  ·  12.0 → 11.7 rounds</span></p>
+<p class="placed-text " style="left:656px;top:481px;width:520px;height:41px;font-size:25px;color:#173344;font-weight:700;text-align:left"><span>Rare accuracy  ·  15.77% → 14.71%</span></p>
+<p class="placed-text " style="left:68px;top:565px;width:1144px;height:37px;font-size:22px;color:#173344;font-weight:700;text-align:left"><span>Timing and cumulative rare-label exposure can change together.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Source · core_analysis/matched_configurations.csv  ·  Descriptive comparisons of 3-seed setting means</span></p>
+
+</div>
+<aside class="notes"><p>[~55 s]</p><p>Now compare specifically with Coverage Greedy, which shares the same exploration policy. The maximum gap is shorter in 36 settings and tied in 4. Rare test accuracy is higher in 36 settings and lower in 4. For example, in the CIFAR-10 two-holder split, with K equal to five and all clients online, the gap shrinks a little while rare accuracy drops by about one point. Both predictions are supported overall by these descriptive comparisons. Each setting has three seeds. We still need to separate the timing of exposure from how many rare examples SGD actually sees.</p></aside>
+</section>
+<section id="next-steps" data-background-color="#102B39" data-timing="45">
+<div class="slide-scene" style="background:#102B39">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="204" width="1144" height="227" fill="#193C49"/><rect x="453" y="269" width="63" height="40" fill="#96E1C9"/><rect x="523" y="269" width="63" height="40" fill="#102B39"/><rect x="593" y="269" width="63" height="40" fill="#102B39"/><rect x="663" y="269" width="63" height="40" fill="#96E1C9"/><rect x="733" y="269" width="63" height="40" fill="#102B39"/><rect x="803" y="269" width="63" height="40" fill="#102B39"/><rect x="873" y="269" width="63" height="40" fill="#96E1C9"/><rect x="943" y="269" width="63" height="40" fill="#102B39"/><rect x="1013" y="269" width="63" height="40" fill="#102B39"/><rect x="1083" y="269" width="63" height="40" fill="#96E1C9"/><rect x="453" y="330" width="63" height="40" fill="#102B39"/><rect x="523" y="330" width="63" height="40" fill="#102B39"/><rect x="593" y="330" width="63" height="40" fill="#102B39"/><rect x="663" y="330" width="63" height="40" fill="#96E1C9"/><rect x="733" y="330" width="63" height="40" fill="#96E1C9"/><rect x="803" y="330" width="63" height="40" fill="#96E1C9"/><rect x="873" y="330" width="63" height="40" fill="#96E1C9"/><rect x="943" y="330" width="63" height="40" fill="#102B39"/><rect x="1013" y="330" width="63" height="40" fill="#102B39"/><rect x="1083" y="330" width="63" height="40" fill="#102B39"/><rect x="68" y="652" width="1144" height="1" fill="#193C49"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#96E1C9;font-weight:700;text-align:left"><span>5  /  Plan next steps</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#FFFFFF;font-weight:700;text-align:left"><span>Test timing at matched exposure</span></h2>
+<p class="placed-text " style="left:68px;top:146px;width:1144px;height:39px;font-size:26px;color:#CBDDE1;font-weight:400;text-align:left"><span>Keep the client budget and the total rare examples seen by SGD fixed.</span></p>
+<p class="placed-text " style="left:93px;top:218px;width:449px;height:26px;font-size:17px;color:#CBDDE1;font-weight:700;text-align:left"><span>10 illustrative rounds</span></p>
+<p class="placed-text " style="left:453px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>1</span></p>
+<p class="placed-text " style="left:523px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>2</span></p>
+<p class="placed-text " style="left:593px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>3</span></p>
+<p class="placed-text " style="left:663px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>4</span></p>
+<p class="placed-text " style="left:733px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>5</span></p>
+<p class="placed-text " style="left:803px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>6</span></p>
+<p class="placed-text " style="left:873px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>7</span></p>
+<p class="placed-text " style="left:943px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>8</span></p>
+<p class="placed-text " style="left:1013px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>9</span></p>
+<p class="placed-text " style="left:1083px;top:218px;width:63px;height:26px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:center"><span>10</span></p>
+<p class="placed-text " style="left:93px;top:269px;width:341px;height:40px;font-size:24px;color:#FFFFFF;font-weight:700;text-align:left"><span>Evenly spaced</span></p>
+<p class="placed-text " style="left:453px;top:269px;width:63px;height:40px;font-size:23px;color:#102B39;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:523px;top:269px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:593px;top:269px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:663px;top:269px;width:63px;height:40px;font-size:23px;color:#102B39;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:733px;top:269px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:803px;top:269px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:873px;top:269px;width:63px;height:40px;font-size:23px;color:#102B39;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:943px;top:269px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:1013px;top:269px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:1083px;top:269px;width:63px;height:40px;font-size:23px;color:#102B39;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:93px;top:330px;width:341px;height:40px;font-size:24px;color:#FFFFFF;font-weight:700;text-align:left"><span>Clustered</span></p>
+<p class="placed-text " style="left:453px;top:330px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:523px;top:330px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:593px;top:330px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:663px;top:330px;width:63px;height:40px;font-size:23px;color:#102B39;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:733px;top:330px;width:63px;height:40px;font-size:23px;color:#102B39;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:803px;top:330px;width:63px;height:40px;font-size:23px;color:#102B39;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:873px;top:330px;width:63px;height:40px;font-size:23px;color:#102B39;font-weight:700;text-align:center"><span>R</span></p>
+<p class="placed-text " style="left:943px;top:330px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:1013px;top:330px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:1083px;top:330px;width:63px;height:40px;font-size:23px;color:#CBDDE1;font-weight:400;text-align:center"><span>–</span></p>
+<p class="placed-text " style="left:93px;top:384px;width:1080px;height:28px;font-size:17px;color:#CBDDE1;font-weight:400;text-align:left"><span>R = one equal-sized rare-label batch</span></p>
+<p class="placed-text " style="left:68px;top:467px;width:557px;height:36px;font-size:24px;color:#96E1C9;font-weight:700;text-align:left"><span>If the advantage persists</span></p>
+<p class="placed-text " style="left:68px;top:510px;width:557px;height:39px;font-size:21px;color:#FFFFFF;font-weight:400;text-align:left"><span>Stronger evidence that timing matters.</span></p>
+<p class="placed-text " style="left:652px;top:467px;width:557px;height:36px;font-size:24px;color:#96E1C9;font-weight:700;text-align:left"><span>If the difference shrinks</span></p>
+<p class="placed-text " style="left:652px;top:510px;width:557px;height:39px;font-size:21px;color:#FFFFFF;font-weight:400;text-align:left"><span>Test how much cumulative exposure explains.</span></p>
+<p class="placed-text " style="left:68px;top:584px;width:1144px;height:37px;font-size:22px;color:#FFFFFF;font-weight:700;text-align:left"><span>Tracking missing labels makes rare-label coverage more regular.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#CBDDE1;font-weight:400;text-align:left"><span>Proposed experiment for the final report  ·  Illustration shows four rare-label batches per schedule</span></p>
+
+</div>
+<aside class="notes"><p>[~45 s]</p><p>For the final report, we would add a matched-exposure experiment. Hold the client budget, local steps and total number of rare examples seen by SGD fixed. Under the same online trace, compare feasible schedules with a more even spread of rare-label training and a more clustered spread. The rows are a sketch of those schedules, with four equal-sized rare-label batches each. If the more even schedule still improves rare accuracy, we have stronger evidence for the timing mechanism. If the difference shrinks, we would investigate the contribution of total exposure. The takeaway is that the selector made rare-label coverage more regular across the full core grid.</p></aside>
+</section>
+<section id="appendix-formula" data-background-color="#F8FAF9">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="165" width="1144" height="129" fill="#DDF2EA"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>Q&amp;A  /  Method</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>Scoring and information available</span></h2>
+<p class="placed-text " style="left:92px;top:175px;width:1096px;height:44px;font-size:29px;color:#086E61;font-weight:700;text-align:left"><span>Weight  ·  w(c) = 1 + min(d(c), W − 1)</span></p>
+<p class="placed-text " style="left:92px;top:228px;width:1096px;height:38px;font-size:23px;color:#173344;font-weight:400;text-align:left"><span>Client gain  ·  Sum w(c) over known labels c that this candidate adds to the round.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Project sources · flsim/selectors.py and calibrated results, comparability and data provenance</span></p>
+<table class="placed-table" style="left:68px;top:321px;width:1144px;height:271px;font-size:20px">
+<colgroup><col style="width:454px"><col style="width:690px"></colgroup>
+<thead>
+<tr style="height:46px">
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:left;text-decoration:none">Methods</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:left;text-decoration:none">Available information</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height:45px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Ours, Coverage Greedy</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:left;text-decoration:none">Label histograms after participation</td>
+</tr>
+<tr style="height:45px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Class-balance oracle, Fed-CBS, FedEMD</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:left;text-decoration:none">All client histograms before selection</td>
+</tr>
+<tr style="height:45px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Random, RBCS-F</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:left;text-decoration:none">Availability, plus participation history for RBCS-F</td>
+</tr>
+<tr style="height:45px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Size-prop, rpow-d</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:left;text-decoration:none">Client size, plus historical local loss for rpow-d</td>
+</tr>
+<tr style="height:45px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">FedBudget</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:left;text-decoration:none">Held-out validation feedback and past utility</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="notes"><p>[Q&amp;A]</p><p>The gap counter is maintained from actual post-selection observations. With W equal to one, the weights are all one and the exploration and tie rules are the same as Coverage Greedy. An unknown client contributes no forecasted coverage in the round it is explored. The full-histogram baselines have a different information budget. RBCS-F uses participation history. FedBudget uses validation feedback. These are project adaptations under the shared training protocol.</p></aside>
+</section>
+<section id="appendix-cifar10" data-background-color="#F8FAF9">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>Q&amp;A  /  Full-grid breakdown</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>CIFAR-10 results by experimental factor</span></h2>
+<p class="placed-text " style="left:68px;top:595px;width:1144px;height:33px;font-size:19px;color:#4A6472;font-weight:400;text-align:left"><span>Each row averages matching settings for this dataset. Factor groups overlap.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Source · core_analysis/matched_configurations.csv  ·  3 seeds per original setting and method</span></p>
+<table class="placed-table" style="left:68px;top:162px;width:1144px;height:412px;font-size:19px">
+<colgroup><col style="width:328px"><col style="width:204px"><col style="width:204px"><col style="width:204px"><col style="width:204px"></colgroup>
+<thead>
+<tr style="height:52px">
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:left;text-decoration:none">Factor and setting</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Rare accuracy (%)<br>Coverage Greedy</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Rare accuracy (%)<br>Ours</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Max gap (rounds)<br>Coverage Greedy</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Max gap (rounds)<br>Ours</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · h20</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">17.59</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">20.48</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">6.88</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">4.12</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · h05</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">6.03</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">14.03</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">21.54</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">10.71</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · h02</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">4.93</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">11.43</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">45.12</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">18.62</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · c1_h10</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">8.69</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">13.34</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">19.96</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">6.42</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · c1_h05</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">1.63</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">9.29</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">31.50</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">12.33</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Budget · K = 3</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">5.41</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">13.67</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">36.18</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">12.80</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Budget · K = 5</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">10.14</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">13.76</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">13.82</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">8.08</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Availability · Always online</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">11.42</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">18.60</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">15.83</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">8.52</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Availability · Rare-low</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">4.13</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">8.83</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">34.17</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">12.37</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="notes"><p>[Q&amp;A]</p><p>These are the aligned, full-grid results for CIFAR-10. We compare Ours with Coverage Greedy because that control isolates the use of the missing-label weights within the selection algorithm. Each row averages settings that share the named factor. Rows for different factors overlap. The nine baselines are all in the main table, and the matched CSV contains the exact setting-level values. For stronger claims about variation, collect more seeds or pre-register a statistical analysis.</p></aside>
+</section>
+<section id="appendix-fashion-mnist" data-background-color="#F8FAF9">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>Q&amp;A  /  Full-grid breakdown</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>FashionMNIST results by experimental factor</span></h2>
+<p class="placed-text " style="left:68px;top:595px;width:1144px;height:33px;font-size:19px;color:#4A6472;font-weight:400;text-align:left"><span>Each row averages matching settings for this dataset. Factor groups overlap.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Source · core_analysis/matched_configurations.csv  ·  3 seeds per original setting and method</span></p>
+<table class="placed-table" style="left:68px;top:162px;width:1144px;height:412px;font-size:19px">
+<colgroup><col style="width:328px"><col style="width:204px"><col style="width:204px"><col style="width:204px"><col style="width:204px"></colgroup>
+<thead>
+<tr style="height:52px">
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:left;text-decoration:none">Factor and setting</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Rare accuracy (%)<br>Coverage Greedy</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Rare accuracy (%)<br>Ours</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Max gap (rounds)<br>Coverage Greedy</th>
+<th scope="col" style="background:#102B39;color:#FFFFFF;font-weight:700;text-align:right;text-decoration:none">Max gap (rounds)<br>Ours</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · h20</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">65.77</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">71.98</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">6.08</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">4.17</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · h05</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">39.48</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">67.20</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">22.75</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">12.12</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · h02</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">27.68</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">57.65</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">43.96</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">19.12</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · c1_h10</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">41.44</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">59.71</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">18.21</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">7.50</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Partition · c1_h05</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">23.11</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">55.37</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">35.50</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">12.12</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Budget · K = 3</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">29.28</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">61.07</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">36.68</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">13.48</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Budget · K = 5</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">49.71</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">63.70</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">13.92</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">8.53</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#EBF2F3;color:#173344;font-weight:700;text-align:left;text-decoration:none">Availability · Always online</th>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">50.05</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">68.37</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">16.43</td>
+<td style="background:#EBF2F3;color:#173344;font-weight:400;text-align:right;text-decoration:none">8.90</td>
+</tr>
+<tr style="height:40px">
+<th scope="row" style="background:#FFFFFF;color:#173344;font-weight:700;text-align:left;text-decoration:none">Availability · Rare-low</th>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">28.94</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">56.39</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">34.17</td>
+<td style="background:#FFFFFF;color:#173344;font-weight:400;text-align:right;text-decoration:none">13.12</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="notes"><p>[Q&amp;A]</p><p>These are the aligned, full-grid results for FashionMNIST. We compare Ours with Coverage Greedy because that control isolates the use of the missing-label weights within the selection algorithm. Each row averages settings that share the named factor. Rows for different factors overlap. The nine baselines are all in the main table, and the matched CSV contains the exact setting-level values. For stronger claims about variation, collect more seeds or pre-register a statistical analysis.</p></aside>
+</section>
+<section id="appendix-calibration" data-background-color="#F8FAF9">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="178" width="560" height="304" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="652" y="178" width="560" height="304" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="68" y="510" width="1144" height="80" fill="#DDF2EA"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>Q&amp;A  /  Fair comparisons</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>FedEMD calibration and comparability</span></h2>
+<p class="placed-text " style="left:91px;top:201px;width:514px;height:46px;font-size:30px;color:#086E61;font-weight:700;text-align:left"><span>FedEMD calibration</span></p>
+<p class="placed-text " style="left:91px;top:265px;width:514px;height:189px;font-size:25px;color:#173344;font-weight:400;text-align:left"><span>7 candidates across 840<br>selection-only simulations.<br><br>β = 0.0001 was locked<br>before the formal comparison.</span></p>
+<p class="placed-text " style="left:675px;top:201px;width:514px;height:46px;font-size:30px;color:#086E61;font-weight:700;text-align:left"><span>Shared protocol</span></p>
+<p class="placed-text " style="left:675px;top:265px;width:514px;height:189px;font-size:25px;color:#173344;font-weight:400;text-align:left"><span>Same model, rounds, local SGD<br>steps, and equal client weights.<br><br>Runner backends and baseline<br>information access differ.</span></p>
+<p class="placed-text " style="left:91px;top:523px;width:1093px;height:53px;font-size:22px;color:#086E61;font-weight:700;text-align:left"><span>Full-grid evidence  ·  400 complete method–setting summaries, 3 seeds per group.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Project sources · calibration/beta_lock.json, REPRODUCE, and core_analysis/summary_table_all.md</span></p>
+
+</div>
+<aside class="notes"><p>[Q&amp;A]</p><p>The calibrated FedEMD setting came from selection-only simulations. We keep the calibrated beta fixed in the final main results. We match the model and main training protocol across two runner backends. Histograms, validation feedback and other inputs also differ across baselines. Our verification covers the full grid of submitted configuration summaries. Independent checks at the level of the full raw logs would be a separate validation step.</p></aside>
+</section>
+<section id="appendix-questions" data-background-color="#F8FAF9">
+<div class="slide-scene" style="background:#F8FAF9">
+<svg class="scene-diagram" viewBox="0 0 1280 720" aria-hidden="true"><rect x="68" y="169" width="1144" height="195" fill="#FFFFFF" stroke="#D5E1E2"/><rect x="68" y="652" width="1144" height="1" fill="#D5E1E2"/></svg>
+<p class="placed-text kicker" style="left:68px;top:42px;width:1144px;height:23px;font-size:17px;color:#086E61;font-weight:700;text-align:left"><span>Q&amp;A  /  References</span></p>
+<h2 class="placed-text h2" style="left:68px;top:77px;width:1144px;height:68px;font-size:48px;color:#173344;font-weight:700;text-align:left"><span>Discussion questions and sources</span></h2>
+<p class="placed-text " style="left:94px;top:186px;width:1092px;height:42px;font-size:25px;color:#173344;font-weight:700;text-align:left"><span>Would average presence tell a different story from the longest gap?</span></p>
+<p class="placed-text " style="left:94px;top:236px;width:1092px;height:42px;font-size:25px;color:#173344;font-weight:700;text-align:left"><span>How would selection change if clients shared coarser label information?</span></p>
+<p class="placed-text " style="left:94px;top:286px;width:1092px;height:42px;font-size:25px;color:#173344;font-weight:700;text-align:left"><span>How can we hold rare-label exposure fixed under real availability constraints?</span></p>
+<p class="placed-text " style="left:68px;top:395px;width:1144px;height:38px;font-size:25px;color:#086E61;font-weight:700;text-align:left"><span>Related work</span></p>
+<p class="placed-text " style="left:68px;top:442px;width:1144px;height:34px;font-size:21px;color:#173344;font-weight:400;text-align:left"><span><a href="https://proceedings.mlr.press/v202/zhang23y.html">Zhang et al. · Fed-CBS: Client sampling via class-imbalance reduction · ICML 2023</a></span></p>
+<p class="placed-text " style="left:68px;top:485px;width:1144px;height:34px;font-size:21px;color:#173344;font-weight:400;text-align:left"><span><a href="https://proceedings.mlr.press/v300/zeng26b.html">Zeng et al. · Disentangling federated learning heterogeneity · AISTATS 2026</a></span></p>
+<p class="placed-text " style="left:68px;top:538px;width:1144px;height:34px;font-size:20px;color:#4A6472;font-weight:400;text-align:left"><span>Project evidence  ·  Method code, reproduction guide, full-grid Table I, matched configurations.</span></p>
+<p class="placed-text src" style="left:68px;top:665px;width:1144px;height:32px;font-size:15px;color:#4A6472;font-weight:400;text-align:left"><span>Sources linked in the deck and presentation README</span></p>
+
+</div>
+<aside class="notes"><p>[Q&amp;A]</p><p>If asked why look at the longest gap, explain that it captures a long absence that average presence can miss. If asked whether to use this selector on real devices, highlight that label histogram sharing, representative availability, and the cost of preferring rare holders need checking. For mechanism questions, return to the matched-exposure experiment. The papers listed here motivate group class balance and the distinction between skew and missingness. They do not supply our experimental evidence.</p></aside>
+</section>
+</div></div>
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    width: 1280,
+    height: 720,
+    margin: 0,
+    center: false,
+    controls: false,
+    progress: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    pdfSeparateFragments: false,
+    pdfMaxPagesPerSlide: 1,
+    plugins: [RevealNotes]
+  });
+</script>
+</body>
+</html>
