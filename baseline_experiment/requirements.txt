@@ -1,0 +1,3 @@
+# Minimal non-PyTorch dependencies; install torch separately as documented.
+numpy
+matplotlib

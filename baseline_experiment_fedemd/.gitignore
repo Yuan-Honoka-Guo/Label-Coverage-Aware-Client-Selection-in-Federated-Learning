@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+/runs*/
+/baseline_comparison*/
+/received*/
+/exports/
+*.pt
+*.pth
+*.tmp
+*.zip
+/environment-local.txt
+/requirements-local.txt
+/calibration*/

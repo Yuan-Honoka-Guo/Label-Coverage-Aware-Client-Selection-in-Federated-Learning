@@ -1,0 +1,6 @@
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+/calibration/*.csv text eol=lf
+/calibration/*.json text eol=lf

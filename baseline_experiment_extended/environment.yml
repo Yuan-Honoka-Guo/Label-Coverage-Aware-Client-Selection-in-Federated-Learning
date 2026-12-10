@@ -1,0 +1,9 @@
+name: fl-baselines-extended
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - matplotlib==3.9.4

@@ -1,0 +1,38 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.env.*
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary output and reproducibility reruns (not published results)
+/runs_smoke/
+/runs_smoke_repro/
+/runs_repro_cifar10/
+/runs_repro_fashion_mnist/
+/runs_repro_selection/
+/baseline_comparison_repro/
+/runs/
+/runs_selection/
+*.tmp
+*.pt
+*.pth
+*.ckpt
+
+# Keep runs_cifar10/, runs_fashion_mnist/, runs_cifar10_selection/,
+# baseline_comparison/ and split_diagnostics.csv trackable.
+/runs*/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.zip
+*.ckpt
